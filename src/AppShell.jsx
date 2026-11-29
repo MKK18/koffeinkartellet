@@ -12,15 +12,17 @@ import AccountMenu from "./AccountMenu.jsx";
 import InstallPrompt from "./InstallPrompt.jsx";
 import BuyVerdict from "./BuyVerdict.jsx";
 import { getCrew, countCoffees } from "./data.js";
+import { firstName } from "./marks.js";
 
 const TABS = [
-  { id: "table", label: "Table", icon: "table" },
+  { id: "table", label: "Home", icon: "home" },
   { id: "coffees", label: "Coffees", icon: "coffees" },
   { id: "palate", label: "Palate", icon: "palate" },
   { id: "you", label: "You", icon: "you" },
 ];
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const names = (ms) => ms.map((m) => (m.name || "").trim().split(/\s+/)[0]).filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1");
 
 export default function AppShell() {
   const { user } = useAuth();
@@ -73,8 +75,8 @@ export default function AppShell() {
   const members = crew?.members || (user ? [user] : []);
   const cuppers = members.length;
   const head = {
-    table: { title: "The table", sub: coffeeCount == null ? "" : `${plural(cuppers, "cupper", "cuppers")} · ${plural(coffeeCount, "coffee", "coffees")}` },
-    coffees: { title: "Coffees", sub: coffeeCount == null ? "" : `${plural(coffeeCount, "coffee", "coffees")} on the table` },
+    table: { title: `Hi, ${firstName(user)}`, sub: cuppers > 1 ? `${names(members)}${coffeeCount == null ? "" : ` · ${plural(coffeeCount, "coffee", "coffees")}`}` : coffeeCount == null ? "" : plural(coffeeCount, "coffee", "coffees") },
+    coffees: { title: "Coffees", sub: coffeeCount == null ? "" : `${plural(coffeeCount, "coffee", "coffees")} so far` },
     palate: { title: "Palate", sub: cuppers > 1 ? "What the crew likes, and where you differ" : "What you like, so far" },
     you: { title: user?.name || "You", sub: user?.bio || "Your tastings and favourites" },
   }[tab];
@@ -93,7 +95,7 @@ export default function AppShell() {
         <input ref={camRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} aria-hidden="true"
           onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) setScan({ file: f }); }} />
 
-        {/* Desktop rail — the same four places plus Scan, on the table */}
+        {/* Desktop rail — the same four places plus Scan */}
         <nav className="ct-rail" aria-label="Main">
           <div className="ct-word">Koffeinkartellet</div>
           {TABS.map((t) => (
@@ -148,7 +150,7 @@ export default function AppShell() {
           <CoffeeForm
             coffee={form.mode === "edit" ? form.coffee : null}
             onClose={() => setForm(null)}
-            onSaved={(saved) => { setForm(null); bumpData(); setCoffeeView(saved); showToast(form.mode === "edit" ? "Coffee updated" : "Coffee added to the table"); }}
+            onSaved={(saved) => { setForm(null); bumpData(); setCoffeeView(saved); showToast(form.mode === "edit" ? "Coffee updated" : "Coffee added"); }}
             onOpenExisting={(c) => { setForm(null); setCoffeeView(c); }}
             onOpenSettings={() => { setForm(null); setSettings(true); }}
           />

@@ -40,7 +40,7 @@ function AdminInvites() {
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {invites.map((inv) => (
               <li key={inv.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderTop: "1px solid var(--rule-2)", flexWrap: "wrap" }}>
-                <code style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 15, fontWeight: 700, color: "var(--table)" }}>{inv.code}</code>
+                <code style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 15, fontWeight: 700, color: "var(--ink)" }}>{inv.code}</code>
                 <span style={{ fontSize: 14, color: "var(--ink-2)" }}>
                   {inv.kind === "new_household" ? "New household" : "Joins your household"}{inv.used_by ? ` · used${inv.expand?.used_by ? ` by ${firstName(inv.expand.used_by)}` : ""}` : ""}
                 </span>
@@ -72,7 +72,7 @@ export default function AccountMenu({ onClose, onOpenSettings }) {
       </div>
 
       <p style={{ margin: "0 0 14px", fontSize: 15, color: "var(--ink-2)" }}>
-        {others.length ? <>At the table with {others.map((o) => o.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.</> : "It's just you at the table for now."}
+        {others.length ? <>Sharing coffees with {others.map((o) => o.name).join(", ").replace(/, ([^,]*)$/, " and $1")}.</> : "It's just you for now."}
       </p>
 
       <button type="button" onClick={() => { onClose(); onOpenSettings(); }} className="btn btn-line btn-block" style={{ justifyContent: "space-between" }}>

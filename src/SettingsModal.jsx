@@ -110,11 +110,11 @@ export default function SettingsModal({ onClose }) {
       {(avatarBlob || removeAvatar) && <p className="hint" style={{ marginTop: -8, marginBottom: 12 }}>Save your profile to keep this change.</p>}
       <div className="field"><L htmlFor="s-name">Name</L><input id="s-name" className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
       <fieldset className="field" style={{ border: 0, padding: 0 }}>
-        <legend className="label">Your colour on the table</legend>
+        <legend className="label">Your colour</legend>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           {CREW_COLORS.map((c) => (
             <button key={c} type="button" onClick={() => setColor(c)} aria-label={`Colour ${c}`} aria-pressed={color === c}
-              style={{ width: 40, height: 40, borderRadius: "50%", background: c, cursor: "pointer", border: 0, boxShadow: color === c ? "0 0 0 3px #fff, 0 0 0 5.5px var(--pencil)" : "none" }} />
+              style={{ width: 40, height: 40, borderRadius: "50%", background: c, cursor: "pointer", border: 0, boxShadow: color === c ? "0 0 0 3px #fff, 0 0 0 5.5px var(--ink)" : "none" }} />
           ))}
         </div>
       </fieldset>

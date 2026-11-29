@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef, useId } from "react";
 import { COFFEE_COUNTRIES, FLAVOR_CATEGORIES } from "./lib.js";
 import { avatarUrl } from "./pb.js";
-import { memberColor, initial, bowlTint, fmtScore } from "./marks.js";
+import { memberColor, initial, fmtScore } from "./marks.js";
+import { useBagColor } from "./bag.js";
+import { coffeeImageUrl } from "./data.js";
+import { BagArt, EmptyCupArt } from "./art.jsx";
 
 // ── Icons: one authored set, 24px grid, 1.8 stroke ─────────────────────────
 const P = {
-  table: <><path d="M12 3v18" /><circle cx="12" cy="7" r="2.6" /><circle cx="12" cy="16" r="2.6" /><path d="M4 7h4.5M15.5 16H20" /></>,
   coffees: <><circle cx="6" cy="6.5" r="2.2" /><circle cx="6" cy="12" r="2.2" /><circle cx="6" cy="17.5" r="2.2" /><path d="M11 6.5h9M11 12h9M11 17.5h6" /></>,
   camera: <><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z" /><circle cx="12" cy="13.5" r="3.4" /></>,
   palate: <><circle cx="9" cy="12" r="5.5" /><circle cx="15" cy="12" r="5.5" /></>,
@@ -25,6 +27,8 @@ const P = {
   image: <><rect x="4" y="5" width="16" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4.5 17 5-4.5 4 3.5 2.5-2 3.5 3" /></>,
   settings: <><circle cx="12" cy="12" r="3" /><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6" /></>,
   out: <><path d="M14 4h5v16h-5" /><path d="M10 8l-4 4 4 4M6 12h9" /></>,
+  star: <path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="currentColor" stroke="none" />,
+  home: <><path d="M4 11 12 4.5 20 11" /><path d="M6.5 9.5V19.5h11V9.5" /><path d="M10 19.5v-5h4v5" /></>,
 };
 export function Icon({ name, size, label, style }) {
   return (
@@ -51,62 +55,59 @@ export function Avatar({ user, size = 32, onClick, title }) {
 }
 
 // ── Marks ──────────────────────────────────────────────────────────────────
-// A coffee's cupping bowl, tinted by roast; the bag photo when one exists.
-export function Bowl({ coffee, size = 48, photo = false, img, children, style }) {
-  const [a, b] = bowlTint(coffee?.roast_level);
+// A coffee's thumbnail: the bag photo, else a drawn bag in the roaster's shape
+// and colour. `top` pins the crew's top-cup badge to its corner.
+export function Thumb({ coffee, size = 64, img, top = false, style }) {
+  const color = useBagColor(coffee, img ? coffeeImageUrl(coffee, "100x100") : "");
+  const r = typeof size === "number" ? Math.round(size * 0.26) : 0;
   return (
-    <span className={`bowl${photo && img ? " has-img" : ""}`} style={{ width: size, height: size, "--b": a, "--b2": b, display: "inline-block", ...style }} aria-hidden="true">
-      {photo && img && <img src={img} alt="" />}
-      {children}
+    <span className="thumb-wrap" aria-hidden="true" style={style}>
+      <span className={`thumb${img ? "" : " drawn"}`} style={{ width: size, height: size, borderRadius: r, "--bag": color }}>
+        {img ? <img src={img} alt="" loading="lazy" /> : <BagArt coffee={coffee} color={color} />}
+      </span>
+      {top && <span className="top-badge"><Icon name="star" /></span>}
     </span>
   );
 }
 
-// The red pencil ring: an open, overshooting loop drawn around something.
-export function Ring({ inset = -7, draw = false, rotate = -14 }) {
-  return (
-    <svg className={`ring${draw ? " draw" : ""}`} viewBox="0 0 100 80" preserveAspectRatio="none"
-      style={{ inset, width: `calc(100% - ${inset * 2}px)`, height: `calc(100% - ${inset * 2}px)`, transform: `rotate(${rotate}deg)` }} aria-hidden="true">
-      <path vectorEffect="non-scaling-stroke" d="M80 12C62 1 22 3 9 23-2 41 13 70 46 75c33 4 52-17 48-39C91 21 77 11 58 8" />
-    </svg>
-  );
+// A small status tag: split (default), top, want, agree.
+export function Tag({ children, tone = "split", icon, style }) {
+  return <span className={`tag ${tone}`} style={style}>{icon && <Icon name={icon} />}{children}</span>;
 }
 
-// A red pencil underline / "split" mark.
-export function PencilMark({ children, style }) {
-  return (
-    <span style={{ fontFamily: "var(--hand)", color: "var(--red)", fontSize: 19, lineHeight: 1, display: "inline-block", transform: "rotate(-5deg)", position: "relative", ...style }}>
-      {children}
-      <svg viewBox="0 0 60 6" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: -2, right: -4, bottom: -4, width: "calc(100% + 6px)", height: 5 }}>
-        <path d="M1 4C15 1 40 2 59 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      </svg>
-    </span>
-  );
+// One fixed 5–10 scale everywhere; the bar fills to the score.
+export function Meter({ score, color, min = 5, max = 10, style }) {
+  const pos = Math.max(0.04, Math.min(1, (Number(score) - min) / (max - min)));
+  return <span className="meter" style={{ display: "block", "--m": color, ...style }} aria-hidden="true">{score != null && <b style={{ width: `${pos * 100}%` }} />}</span>;
 }
 
-// The cupping form's quality scale: 6 to 10, a pencil tick where the score sits.
-export function Tick({ score, width = 64, min = 6, max = 10 }) {
-  const pos = Math.max(0, Math.min(1, (Number(score) - min) / (max - min)));
-  return (
-    <div className="tick" style={{ width }} aria-hidden="true">
-      {Array.from({ length: max - min + 1 }, (_, i) => <i key={i} style={{ left: `${(i / (max - min)) * 100}%` }} />)}
-      {score != null && <b style={{ left: `${pos * 100}%` }} />}
-    </div>
-  );
-}
-
-// A pencilled score.
+// A score numeral.
 export function Score({ value, size = 28, muted, className = "", style }) {
   return (
-    <span className={`hand ${className}`} style={{ fontSize: size, color: muted ? "var(--ink-3)" : "var(--pencil)", ...style }}>
+    <span className={`num ${className}`} style={{ fontSize: size, color: muted ? "var(--ink-3)" : undefined, ...style }}>
       {fmtScore(value)}
+    </span>
+  );
+}
+
+// A member's score as a pill in their colour. `earlier` mutes it with a date;
+// no value renders the empty "Not yet" pill.
+export function ScorePill({ person, name, value, count, earlier, fresh, size = 36 }) {
+  const color = memberColor(person);
+  if (value == null) {
+    return <span className="pill empty" style={{ "--m": color }}><span className="pill-who"><span className="mdot" style={{ background: color }} />{name}</span><span className="num">Not yet</span></span>;
+  }
+  return (
+    <span className={`pill${earlier ? " muted" : ""}`} style={{ "--m": color }}>
+      <span className="pill-who"><span className="mdot" style={{ background: color }} />{name}{earlier ? ` · ${earlier}` : ""}</span>
+      <span><span className={`num${fresh ? " pop" : ""}`} style={{ fontSize: size, color: earlier ? undefined : color }}>{fmtScore(value)}</span>{count > 1 && <span className="pill-x">×{count}</span>}</span>
     </span>
   );
 }
 
 // ── Feedback ───────────────────────────────────────────────────────────────
 export function Spinner({ size = 16 }) {
-  return <span aria-hidden="true" style={{ display: "inline-block", width: size, height: size, border: "2px solid var(--rule)", borderTopColor: "var(--table)", borderRadius: "50%", animation: "spin .7s linear infinite", flexShrink: 0 }} />;
+  return <span aria-hidden="true" style={{ display: "inline-block", width: size, height: size, border: "2.5px solid var(--rule)", borderTopColor: "var(--act)", borderRadius: "50%", animation: "spin .7s linear infinite", flexShrink: 0 }} />;
 }
 
 export function Slip({ children, style }) {
@@ -123,12 +124,12 @@ export function Toast({ children, action, onAction, onDone, ms = 5000 }) {
   );
 }
 
-// Empty state: an empty cupping bowl on the sheet, a sentence, and a way forward.
-export function Empty({ title, body, children }) {
+// Empty state: an empty cup, a sentence, and a way forward.
+export function Empty({ title, body, children, art }) {
   return (
     <div style={{ textAlign: "center", padding: "48px 24px 40px" }}>
-      <span className="bowl" style={{ width: 84, height: 84, display: "inline-block", "--b": "var(--tint)", "--b2": "var(--rule-2)", marginBottom: 18 }} aria-hidden="true" />
-      <h3 style={{ margin: 0, fontSize: 20, fontWeight: 800, letterSpacing: "-.01em" }}>{title}</h3>
+      <div style={{ marginBottom: 14 }}>{art || <EmptyCupArt />}</div>
+      <h3 style={{ margin: 0, fontSize: 21, fontWeight: 900, letterSpacing: "-.015em" }}>{title}</h3>
       {body && <p style={{ margin: "6px auto 0", maxWidth: "36ch", color: "var(--ink-2)", fontSize: 15 }}>{body}</p>}
       {children && <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginTop: 18 }}>{children}</div>}
     </div>
@@ -137,8 +138,8 @@ export function Empty({ title, body, children }) {
 
 export function SectionHead({ title, aside }) {
   return (
-    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, margin: "28px 0 10px", paddingBottom: 8, borderBottom: "1.5px solid var(--form)" }}>
-      <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, letterSpacing: "-.005em" }}>{title}</h3>
+    <div className="sh">
+      <h3>{title}</h3>
       {aside}
     </div>
   );
@@ -192,13 +193,13 @@ export function Sheet({ title, onClose, children, maxWidth = 600, dirty = false,
 // ── Inputs ─────────────────────────────────────────────────────────────────
 const POPUP = {
   position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, background: "var(--card)",
-  border: "1.5px solid var(--rule)", borderRadius: 10, maxHeight: 240, overflowY: "auto",
-  zIndex: 20, boxShadow: "0 16px 32px -12px rgba(31,74,99,.35)", padding: 4,
+  border: 0, borderRadius: 16, maxHeight: 240, overflowY: "auto",
+  zIndex: 20, boxShadow: "0 18px 40px -14px rgba(43,37,32,.4)", padding: 6,
 };
 function Option({ children, onPick }) {
   return (
     <div role="option" aria-selected="false" onMouseDown={(e) => { e.preventDefault(); onPick(); }}
-      style={{ padding: "10px 12px", fontSize: 15, borderRadius: 7, cursor: "pointer" }}
+      style={{ padding: "10px 12px", fontSize: 15, fontWeight: 600, borderRadius: 10, cursor: "pointer" }}
       onMouseEnter={(e) => (e.currentTarget.style.background = "var(--tint)")}
       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}>{children}</div>
   );
@@ -260,7 +261,7 @@ export function MultiCombobox({ values = [], onChange, options = [], placeholder
     <div ref={wrap} style={{ position: "relative" }}>
       <div className="input" onClick={() => inputRef.current?.focus()} style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", cursor: "text", padding: "7px 10px" }}>
         {values.map((v, i) => (
-          <span key={`${v}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 2, padding: "3px 4px 3px 10px", background: "var(--tint)", borderRadius: 14, fontSize: 14, fontWeight: 600 }}>
+          <span key={`${v}-${i}`} style={{ display: "inline-flex", alignItems: "center", gap: 2, padding: "3px 4px 3px 10px", background: "var(--card)", borderRadius: 14, fontSize: 14, fontWeight: 700 }}>
             {v}
             <button type="button" aria-label={`Remove ${v}`} onClick={(e) => { e.stopPropagation(); removeAt(i); }}
               style={{ background: "none", border: 0, color: "var(--ink-2)", cursor: "pointer", width: 24, height: 24, display: "inline-flex", alignItems: "center", justifyContent: "center", borderRadius: 12 }}>
@@ -291,7 +292,7 @@ export function MultiCombobox({ values = [], onChange, options = [], placeholder
   );
 }
 
-// Flavour picker: words, grouped. Selected flavours are pencilled-in chips.
+// Flavour picker: words, grouped. Selected flavours fill in.
 export function FlavorPicker({ value = [], onChange }) {
   const toggle = (t) => onChange(value.includes(t) ? value.filter((x) => x !== t) : [...value, t]);
   return (
@@ -310,7 +311,7 @@ export function FlavorPicker({ value = [], onChange }) {
   );
 }
 
-// Score input: the big pencil numeral answers as you drag. Starts unscored, so
+// Score input: the big numeral answers as you drag. Starts unscored, so
 // nobody's rating is anchored by a default.
 export function ScoreInput({ value, onChange, id }) {
   const scored = value != null && value !== "";
@@ -318,7 +319,7 @@ export function ScoreInput({ value, onChange, id }) {
     <div>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
         <label htmlFor={id} className="label" style={{ marginBottom: 4 }}>Your score</label>
-        <span className="hand" aria-hidden="true" style={{ fontSize: 56, lineHeight: .85, color: scored ? "var(--pencil)" : "var(--rule)", minWidth: 96, textAlign: "right" }}>
+        <span className="num" aria-hidden="true" style={{ fontSize: 56, color: scored ? "var(--ink)" : "var(--rule)", minWidth: 110, textAlign: "right" }}>
           {scored ? Number(value).toFixed(1) : "–.–"}
         </span>
       </div>
@@ -348,7 +349,7 @@ export function ScaleSlider({ label, value, onChange }) {
       <div style={{ display: "flex", gap: 6 }} role="radiogroup" aria-label={label}>
         {[1, 2, 3, 4, 5].map((i) => (
           <button key={i} type="button" role="radio" aria-checked={i === v} aria-label={SCALE_LABEL[i]} onClick={() => onChange(i === v ? 0 : i)}
-            style={{ flex: 1, height: 32, border: 0, borderRadius: 6, cursor: "pointer", background: i <= v ? "var(--table)" : "var(--rule-2)" }} />
+            style={{ flex: 1, height: 34, border: 0, borderRadius: 10, cursor: "pointer", background: i <= v ? "var(--ink)" : "var(--rule-2)" }} />
         ))}
       </div>
     </div>

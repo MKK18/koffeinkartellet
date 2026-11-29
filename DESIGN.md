@@ -1,463 +1,486 @@
 ---
 name: Koffeinkartellet
-description: A private crew's cupping table, where coffees sit on a timeline and every score is pencilled by hand.
+description: A warm, private coffee app where every coffee is a soft white card led by its bag, and the crew's scores sit side by side in each person's colour.
 colors:
-  table: "#1f4a63"
-  table-deep: "#183c51"
-  table-hi: "#2a5c79"
-  on-table: "#ffffff"
-  on-table-soft: "#c3d7e3"
-  sheet: "#fbfbf9"
-  card: "#ffffff"
-  tint: "#eef4f8"
-  ink: "#1d2125"
-  ink-2: "#4a5259"
-  ink-3: "#646c73"
-  rule: "#d3dfe6"
-  rule-2: "#e6eef2"
-  form-blue: "#8fb3c9"
-  pencil: "#383d42"
-  red-pencil: "#c8372d"
-  red-pencil-deep: "#a92a21"
-  verdict-buy: "#23663f"
-  verdict-buy-tint: "#e6f2ea"
-  verdict-maybe: "#8a5a00"
-  verdict-skip: "#4a5259"
-  slip: "#fff3d1"
+  oat-ground: "#f4efe8"
+  oat-deep: "#ebe3d7"
+  card-white: "#ffffff"
+  oat-tint: "#f6f1ea"
+  espresso-ink: "#2b2520"
+  roast-grey: "#6b6058"
+  husk-grey: "#706459"
+  oat-rule: "#e6ddd0"
+  oat-rule-soft: "#f0e9df"
+  press-orange: "#d1411a"
+  press-orange-deep: "#b5370f"
+  press-orange-tint: "#fde9e1"
+  selection-peach: "#fbd5c6"
+  toast-action-peach: "#ffb8a0"
+  buy-green: "#23663f"
+  buy-green-tint: "#e7f2ea"
+  maybe-amber: "#8a5a00"
+  split-amber: "#7a5000"
+  amber-tint: "#fff1cf"
+  slip-cream: "#fff3d1"
   slip-line: "#e2b54d"
   slip-ink: "#5a4300"
-  selection: "#cfe2ee"
-  toast-action: "#9fd0ec"
-  ink-pressed: "#000000"
-  crew-green: "#2e6b52"
-  crew-blue: "#3f5fc4"
-  crew-plum: "#8a3f80"
-  crew-rust: "#a24a14"
-  crew-teal: "#1f6f7a"
-  crew-olive: "#6b5a12"
-  bowl-default: "#7a4c28"
-  bowl-default-deep: "#4a2a14"
-  crema: "#efcfa2"
-  crema-pale: "#f4dcb8"
-  bowl-light: "#a9784a"
-  bowl-light-deep: "#7d4e29"
-  bowl-light-medium: "#93633a"
-  bowl-light-medium-deep: "#683f20"
-  bowl-medium: "#7a4c28"
-  bowl-medium-deep: "#4f2d15"
-  bowl-medium-dark: "#5a3519"
-  bowl-medium-dark-deep: "#36200e"
-  bowl-dark: "#3a2312"
-  bowl-dark-deep: "#1e1209"
-  bowl-unknown: "#86593a"
-  bowl-unknown-deep: "#573519"
+  member-moss: "#2e6b52"
+  member-cobalt: "#3f5fc4"
+  member-plum: "#8a3f80"
+  member-rust: "#a24a14"
+  member-teal: "#1f6f7a"
+  member-olive: "#6b5a12"
 typography:
   display:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "clamp(36px, 7vw, 60px)"
-    fontWeight: 800
+    fontFamily: "Nunito, ui-rounded, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(38px, 7vw, 62px)"
+    fontWeight: 900
     lineHeight: 1.02
+    letterSpacing: "-0.035em"
+  score-hero:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "56px"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+    fontFeature: "tnum"
+  verdict:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "40px"
+    fontWeight: 900
+    lineHeight: 1
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "34px"
-    fontWeight: 800
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 900
     lineHeight: 1.05
+    letterSpacing: "-0.025em"
+  score:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 900
+    lineHeight: 1
     letterSpacing: "-0.02em"
+    fontFeature: "tnum"
+  score-md:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 900
+    lineHeight: 1
+    fontFeature: "tnum"
+  score-sm:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "22px"
+    fontWeight: 900
+    lineHeight: 1
+    fontFeature: "tnum"
   title:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "20px"
-    fontWeight: 800
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 900
+    lineHeight: 1.2
+    letterSpacing: "-0.015em"
+  section:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 900
+    lineHeight: 1.3
+    letterSpacing: "-0.01em"
+  name:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 900
     lineHeight: 1.2
     letterSpacing: "-0.01em"
-  lede-large:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "19px"
-    fontWeight: 400
-    lineHeight: 1.5
-  lede:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.5
-  entry-large:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+  name-sm:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
     fontSize: "17px"
-    fontWeight: 800
+    fontWeight: 900
     lineHeight: 1.2
-    letterSpacing: "-0.005em"
-  entry:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "16px"
-    fontWeight: 800
-    lineHeight: 1.2
-    letterSpacing: "-0.005em"
   body:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 400
+    fontWeight: 500
     lineHeight: 1.5
-    fontFeature: "tnum"
-  body-small:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+  body-sm:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
     fontSize: "15px"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.45
   label:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
     fontSize: "14px"
-    fontWeight: 600
-    lineHeight: 1.4
-  small:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "13px"
-    fontWeight: 700
-    lineHeight: 1.3
+    fontWeight: 800
+    lineHeight: 1.35
   caption:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "12px"
-    fontWeight: 600
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 800
     lineHeight: 1.3
-  data:
+  micro:
+    fontFamily: "Nunito, ui-rounded, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 800
+    lineHeight: 1.3
+  data-code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "15px"
     fontWeight: 700
-    lineHeight: 1.3
-  verdict:
-    fontFamily: "Public Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "44px"
-    fontWeight: 900
-    lineHeight: 1
-    letterSpacing: "-0.025em"
-  pencil-score:
-    fontFamily: "Kalam, Segoe Print, Bradley Hand, cursive"
-    fontSize: "28px"
-    fontWeight: 400
-    lineHeight: 0.9
-  pencil-score-input:
-    fontFamily: "Kalam, Segoe Print, Bradley Hand, cursive"
-    fontSize: "56px"
-    fontWeight: 400
-    lineHeight: 0.85
-  pencil-quote:
-    fontFamily: "Kalam, Segoe Print, Bradley Hand, cursive"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.2
 rounded:
-  hairline: "2px"
-  bar: "3px"
-  focus: "4px"
-  small: "6px"
-  option: "7px"
-  skeleton: "8px"
-  segment: "9px"
-  control: "10px"
-  card: "12px"
-  sheet: "14px"
-  overlay: "16px"
-  chip: "18px"
-  icon: "20px"
-  pill: "22px"
-  round: "50%"
+  hairline: "1px"
+  meter: "4px"
+  track: "5px"
+  focus: "8px"
+  key: "10px"
+  tag: "12px"
+  control: "14px"
+  pill: "16px"
+  tile: "18px"
+  row: "20px"
+  card: "22px"
+  word: "24px"
+  sheet: "26px"
+  full: "999px"
 spacing:
+  hair: "4px"
+  tight: "6px"
+  close: "8px"
+  gap: "10px"
+  stack: "12px"
+  inset: "14px"
   gutter: "16px"
-  gutter-wide: "28px"
-  row: "12px"
-  field: "16px"
+  break: "22px"
   section: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.table}"
-    textColor: "{colors.on-table}"
+    backgroundColor: "{colors.press-orange}"
+    textColor: "{colors.card-white}"
+    typography: "{typography.body}"
     rounded: "{rounded.control}"
-    padding: "0 18px"
-    height: "46px"
-    typography: "{typography.label}"
-  button-primary-hover:
-    backgroundColor: "{colors.table-deep}"
-  button-scan:
-    backgroundColor: "{colors.red-pencil}"
-    textColor: "{colors.on-table}"
-    rounded: "{rounded.control}"
-    padding: "0 18px"
-    height: "46px"
-  button-scan-hover:
-    backgroundColor: "{colors.red-pencil-deep}"
-  button-ink:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-table}"
-    rounded: "{rounded.control}"
-    padding: "0 18px"
-    height: "46px"
-  button-line:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.table}"
-    rounded: "{rounded.control}"
-    padding: "0 18px"
-    height: "46px"
-  button-line-on:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.table}"
-  button-quiet:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.control}"
-    padding: "0 10px"
-    height: "40px"
-  button-quiet-hover:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.ink}"
-  tab-scan:
-    backgroundColor: "{colors.red-pencil}"
-    textColor: "{colors.on-table}"
-    rounded: "{rounded.round}"
-    size: "68px"
-  chip:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.chip}"
-    padding: "0 14px"
-    height: "36px"
-  chip-selected:
-    backgroundColor: "{colors.table}"
-    textColor: "{colors.on-table}"
-  input:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "11px 14px"
+    padding: "0 20px"
     height: "48px"
-  score-sheet:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-  tally-card:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
+  button-primary-hover:
+    backgroundColor: "{colors.press-orange-deep}"
+  button-primary-disabled:
+    backgroundColor: "{colors.oat-rule-soft}"
+    textColor: "{colors.husk-grey}"
+  button-ink:
+    backgroundColor: "{colors.espresso-ink}"
+    textColor: "{colors.card-white}"
+    rounded: "{rounded.control}"
+    padding: "0 20px"
+    height: "48px"
+  button-line:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.control}"
+    padding: "0 20px"
+    height: "48px"
+  button-quiet:
+    textColor: "{colors.roast-grey}"
+    rounded: "{rounded.control}"
+    padding: "0 12px"
+    height: "42px"
+  button-want-on:
+    backgroundColor: "{colors.press-orange-tint}"
+    textColor: "{colors.press-orange-deep}"
+    rounded: "{rounded.control}"
+  scan-pill:
+    backgroundColor: "{colors.press-orange}"
+    textColor: "{colors.card-white}"
+    rounded: "{rounded.row}"
+    padding: "0 18px"
+    height: "54px"
+  icon-button:
+    backgroundColor: "{colors.oat-tint}"
+    textColor: "{colors.roast-grey}"
+    rounded: "{rounded.full}"
+    size: "42px"
+  chip:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.roast-grey}"
+    rounded: "{rounded.full}"
+    padding: "0 16px"
+    height: "38px"
+  chip-selected:
+    backgroundColor: "{colors.espresso-ink}"
+    textColor: "{colors.card-white}"
+  input:
+    backgroundColor: "{colors.oat-tint}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.control}"
+    padding: "12px 15px"
+    height: "50px"
+  input-focus:
+    backgroundColor: "{colors.card-white}"
+  card:
+    backgroundColor: "{colors.card-white}"
     rounded: "{rounded.card}"
     padding: "16px"
+  tab-bar:
+    backgroundColor: "{colors.card-white}"
+    rounded: "{rounded.sheet}"
+    padding: "6px"
+  tab-active:
+    backgroundColor: "{colors.oat-tint}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.tile}"
+  rail-item-active:
+    backgroundColor: "{colors.card-white}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.pill}"
+  score-pill:
+    typography: "{typography.score}"
+    rounded: "{rounded.pill}"
+    padding: "9px 12px 10px"
+  tag-split:
+    backgroundColor: "{colors.amber-tint}"
+    textColor: "{colors.split-amber}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.tag}"
+    height: "24px"
+  tag-top:
+    backgroundColor: "{colors.press-orange-tint}"
+    textColor: "{colors.press-orange-deep}"
+    rounded: "{rounded.tag}"
+    height: "24px"
+  tag-agree:
+    backgroundColor: "{colors.buy-green-tint}"
+    textColor: "{colors.buy-green}"
+    rounded: "{rounded.tag}"
+    height: "24px"
+  tag-want:
+    backgroundColor: "{colors.oat-tint}"
+    textColor: "{colors.roast-grey}"
+    rounded: "{rounded.tag}"
+    height: "24px"
+  verdict-buy:
+    backgroundColor: "{colors.buy-green-tint}"
+    textColor: "{colors.buy-green}"
+    typography: "{typography.verdict}"
+    rounded: "{rounded.word}"
+    padding: "12px 26px 14px"
+  verdict-maybe:
+    backgroundColor: "{colors.amber-tint}"
+    textColor: "{colors.maybe-amber}"
+    rounded: "{rounded.word}"
+  verdict-skip:
+    backgroundColor: "{colors.oat-tint}"
+    textColor: "{colors.roast-grey}"
+    rounded: "{rounded.word}"
   slip:
-    backgroundColor: "{colors.slip}"
+    backgroundColor: "{colors.slip-cream}"
     textColor: "{colors.slip-ink}"
+    typography: "{typography.body-sm}"
     rounded: "{rounded.control}"
     padding: "12px 14px"
-  confirm-note:
-    backgroundColor: "{colors.verdict-buy-tint}"
-    textColor: "{colors.verdict-buy}"
-    rounded: "{rounded.control}"
-    padding: "10px 12px"
   toast:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-table}"
-    rounded: "{rounded.card}"
+    backgroundColor: "{colors.espresso-ink}"
+    textColor: "{colors.card-white}"
+    rounded: "{rounded.tile}"
     padding: "12px 14px 12px 18px"
-  tag:
-    backgroundColor: "{colors.tint}"
-    textColor: "{colors.ink-2}"
-    rounded: "14px"
-    padding: "4px 11px"
+  sheet:
+    backgroundColor: "{colors.oat-ground}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.sheet}"
 ---
 
 # Design System: Koffeinkartellet
 
 ## Overview
 
-**Creative North Star: "The Cupping Table"**
+**Creative North Star: "The Crew's Kitchen Counter"**
 
-The crew sits at a cupping table. The shell is the table itself, a deep form blue that owns the top of every screen and the whole sign-in and landing ground. Content never sits directly on the table: it lies on white score sheets with rounded top corners, ruled in pale form blue the way a printed cupping form is. Labels are printed in one plain sans, in sentence case, with no tracked mono or uppercase captions. Scores and the short quotes beside them are written in a graphite pencil hand. That split between printed form and handwritten mark is the core of the system.
+A warm, friendly consumer app on an oat-coloured ground. Every coffee is a soft white card that leads with its bag photo (or, with no photo, a roast-tinted tile with a cup), and the crew's scores sit side by side underneath as rounded pills, each tinted in its member's colour. One rounded humanist sans, Nunito, carries everything from the wordmark to the score numerals; hierarchy comes from weight (500 to 900) and size, never from a second face, tracked capitals, or decoration.
 
-Coffees are drawn as cupping bowls seen from above, a white rim around coffee tinted by roast, or the bag photo when one exists. The home screen is a timeline of ratings rather than a list of cards: week and month headings ruled across the sheet, a centre spine for a crew of two (my lane left, theirs right, the bowl on the spine) or a left spine for one or three or more. One red pencil makes marks of attention: an open, overshooting ring around the crew's top cup, an underlined "split" where members disagree by 1.5 points or more, a ring drawn around the scan verdict, and the Scan action itself.
+The app is phone-first and calm. On a phone the content lives in a single column with a floating white tab bar whose centre is an orange Scan pill. At 960px the tab bar disappears and a left rail sits directly on the ground, its active item a white pill. At 1100px the home cards put the score pills beside the coffee instead of below it. Overlays are oat-coloured sheets that slide up from the bottom on phones and float as centred panels from 768px.
 
-The app runs in Operate mode: dense, calm, built for checking a score in a café or after brewing at home. The landing page is a quiet Persuade front door in the same world: the same blue table, a live-looking score sheet laid slightly askew on top of a second sheet, and one plain call to action. Motion is small and physical: sheets slide up, a saved score is pencilled in from left to right, the red ring draws itself.
+Colour is mostly oat, white, and espresso ink. One orange marks the things you can press; green, amber and grey speak only in the buy verdict and its tags; member colours appear only as each person's own mark (avatar disc, dot, pill tint, meter fill, palate dot). Depth is a single soft, warm lift under every card. Motion is short and soft: entries decelerate with a long ease-out, and only press feedback has a slight spring.
 
 **Key Characteristics:**
-- Form-blue table for the shell; white score sheets for all content.
-- One printed sans (Public Sans) for every label and sentence, in sentence case.
-- A graphite pencil hand (Kalam) only for scores and short timeline quotes.
-- One red pencil, reserved for marks of attention and the Scan action.
-- Roast-tinted cupping bowls as each coffee's mark.
-- Member colours forced to ink-safe contrast on paper.
-- Errors are an amber slip, never red.
+- Oat ground (#f4efe8), white cards at 22px radius with one warm lift shadow.
+- Nunito 500–900 for every role; scores are weight 900 tabular numerals.
+- Orange appears on what you can press, plus the top-cup marks and the cup brand mark.
+- Each member's score is a pill tinted 11% toward their colour; scores always sit side by side.
+- One fixed 5–10 scale for every meter and palate dot.
+- Bag photo leads every coffee card and the coffee page.
 
 ## Colors
 
-A cool, papery palette: one blue for the table, near-white sheets ruled in pale form blue, graphite for marks, and a single red pencil.
+A warm neutral world (oat, white, espresso) with one action orange and a small verdict set of green and amber.
 
 ### Primary
-- **Form Blue Table** (`table`): the ground of the shell header, desktop rail, sign-in, 404 and landing. Also the primary button, selected chip, link colour, the active tab, week headings on the timeline and small section headings. `table-deep` is its hover/pressed state; `table-hi` is the focus ring, the input focus border, and the rail hover.
-- **Red Pencil** (`red-pencil`): the top-cup ring, the "split" mark, the verdict ring, and the Scan action (the round centre tab, the desktop rail Scan button, and every "Scan a bag" / "Take a photo" camera button). `red-pencil-deep` is its hover.
+- **Press Orange** (#d1411a): the action colour. Primary buttons, the Scan pill in the tab bar and the "Scan a bag" rail button, the score-slider thumb, the spinner arc, the input caret, and the app icon's ground. Also the top-cup badge on a thumbnail.
+- **Press Orange Deep** (#b5370f): hover and pressed state of every orange surface, and the text colour for orange-on-light (links, link buttons, the "Top cup" tag, the "Want to try" button once on, the quiet delete action). It is the legible orange: use it, not Press Orange, whenever orange is text.
+- **Press Orange Tint** (#fde9e1): the quiet orange field: the "Top cup" tag, the toggled-on want-to-try button, and the 2px inner ring around the "Your score" form.
 
 ### Secondary
-- **Graphite Pencil** (`pencil`): every pencilled score numeral, the score slider's thumb ring, the tick on the 6–10 scale, and short timeline quotes.
-- **Verdict Inks**: Buy it (`verdict-buy`, deep green), Maybe (`verdict-maybe`, dark ochre), Skip it (`verdict-skip`, graphite, set with a strikethrough). Buy green also marks crew agreement and match ticks on the verdict; ochre marks the mismatch alert. `verdict-buy-tint` is the pale green ground of the one confirmation note ("filled in from photo/link") in the coffee form, with buy-green text.
+- **Buy Green** (#23663f) on **Buy Green Tint** (#e7f2ea): the "Buy" verdict word and the "Agree" tag, nothing else.
+- **Maybe Amber** (#8a5a00) and **Split Amber** (#7a5000) on **Amber Tint** (#fff1cf): the "Maybe" verdict word and the "Split" tag that marks a coffee the crew disagrees on (scores 1.5 or more apart).
+
+### Tertiary
+- **Member colours**: each member's own colour, passed through the legibility helper (darkened until it reads at 4.6:1 on white) before use. Members without a chosen colour get a stable pick from the crew palette (moss #2e6b52, cobalt #3f5fc4, plum #8a3f80, rust #a24a14, teal #1f6f7a, olive #6b5a12). A member colour is never used for chrome, only for that person's marks.
+- **Roast tints**: the no-photo thumbnail is a 150° gradient between two browns chosen by roast level, from light (#a9784a to #7d4e29) to dark (#3a2312 to #1e1209). These are data colours, not UI colours.
 
 ### Neutral
-- **Score Sheet** (`sheet`): the content surface under the header, overlays and bottom sheets, the auth card, the landing's sample sheet.
-- **Card White** (`card`): raised paper on the sheet: tally cards, tasting columns, inputs, chips, the tab bar, the install banner, bowl rims.
-- **Pale Tint** (`tint`): row hover, quiet-button hover, tag fills, the segmented control's track, tasting-column headers, the "Want to try" on-state, and (with `rule-2` as its inner stop) the empty bowl.
-- **Ink** (`ink`, `ink-2`, `ink-3`): primary text; secondary text and metadata; tertiary hints, placeholders and inactive tabs. `ink-3` still clears 4.5:1 on the sheet.
-- **Rules** (`rule`, `rule-2`, `form-blue`): `rule` for control borders and spines; `rule-2` for hairlines between rows; `form-blue` for the printed form lines (week headings, section heads, score scales, the lane header's bottom rule, dashed drop zone).
-- **On-table text** (`on-table`, `on-table-soft`): white headlines and the paler blue-white sub-line on the table.
-- **Slip** (`slip`, `slip-line`, `slip-ink`): the amber error slip and nothing else.
-
-### Member colours
-Each member has a colour, used for the avatar disc, the per-member score bar on the timeline, the legend dot and the palate scale dot. A member's chosen colour passes through `inkSafe()` (src/marks.js), which darkens it step by step until it reaches 4.6:1 against white. Members without a colour get a stable pick from the crew palette (`crew-green`, `crew-blue`, `crew-plum`, `crew-rust`, `crew-teal`, `crew-olive`); new sign-ups default to `crew-green`.
-
-### Bowl tints by roast
-Bowls carry a two-stop coffee tint keyed to roast level, from `bowl-light` through `bowl-dark`, each with a `-deep` centre, plus `bowl-unknown` when no roast is set (src/marks.js, BOWLS). The CSS fallback when no tint is passed is `bowl-default`/`bowl-default-deep`. The rim is mixed toward `crema` and `crema-pale`. These colours are only ever used inside a bowl.
-
-### Utility
-- **Selection** (`selection`): text selection highlight on the sheet.
-- **Ink pressed** (`ink-pressed`): hover on the ink button.
-
-### Not UI colour
-src/lib.js `FLAVOR_CATEGORIES` still carries eight per-category hex values. They are legacy data the interface no longer renders (the flavour picker is words only), so they are not part of this palette, and `impeccable detect` will keep listing them as advisories until the data is cleaned.
+- **Oat Ground** (#f4efe8): the page ground, overlay sheets, the PWA background and theme colour. The tinted-glass header of a sheet uses it at 94% with a 10px blur.
+- **Oat Deep** (#ebe3d7): the segmented-control track and rail hover.
+- **Card White** (#ffffff): every card, the tab bar, chips, the active rail pill, the focused input.
+- **Oat Tint** (#f6f1ea): resting inputs, icon buttons, active tab, the crew-average tile, muted ("earlier") score pills, the "Want" tag and the "Skip" verdict.
+- **Espresso Ink** (#2b2520): all primary text and numerals, the ink button, the selected chip, the toast, the focus outline. Overlay scrims are this colour at 42%.
+- **Roast Grey** (#6b6058): secondary text (subtitles, notes, meta lines) and the default member tint when a colour is missing.
+- **Husk Grey** (#706459): tertiary text (hints, placeholders, captions, inactive tabs, the empty-state cup).
+- **Oat Rule** (#e6ddd0) and **Oat Rule Soft** (#f0e9df): dividers, chip and line-button strokes, empty meter and slider tracks, disabled buttons.
+- **Selection Peach** (#fbd5c6): text selection. **Toast Action Peach** (#ffb8a0): the action word ("Undo") on the dark toast, where the deep orange would not read.
+- **Slip Cream** (#fff3d1), **Slip Line** (#e2b54d), **Slip Ink** (#5a4300): the error slip, and only the error slip.
 
 ### Named Rules
-**The One Red Pencil Rule.** Red marks attention: the top cup, a split, the verdict, and Scan. Nothing else is red. If a screen has two red things that aren't one of those four, one of them is wrong.
+**The Orange Means Press Rule.** Press Orange appears only on things you can press (primary buttons, Scan, the slider thumb, links), on the top-cup marks, and on the cup brand mark. It is never a heading colour, never a decorative fill, never an error colour. Its rarity is how the eye finds the next action.
 
-**The Amber Slip Rule.** Errors are an amber slip with an alert icon and dark ochre text, never red. Red already means "look at this coffee", and an error must not borrow that.
+**The Own Colour Rule.** A member colour tints only that member's marks: their pill at 11% toward white (`color-mix(in srgb, <member> 11%, #fff)`), their pill label at 70% toward ink, their per-person row on the coffee page and their column header at 9%, their meter fill, their dot. Every member colour passes through the legibility helper first.
 
-**The Ink-Safe Member Rule.** No member colour reaches the paper without passing `inkSafe()`. A member colour that fails 4.6:1 on white is darkened, never used as-is.
+**The Amber Slip Rule.** Errors are said in the amber slip (cream field, 1.5px amber inner line, dark amber text, alert icon), never in the action orange and never in red. Destructive actions use the ink button, not orange.
 
 ## Typography
 
-**Body Font:** Public Sans (variable 100–900, self-hosted, with system-ui fallback)
-**Pencil Font:** Kalam 400 only (self-hosted, with Segoe Print and Bradley Hand fallbacks)
-**Data Font:** the system monospace stack (ui-monospace, SFMono-Regular, Menlo), for invite codes only
+**Display Font:** Nunito (variable 200–1000, self-hosted; falls back to ui-rounded, system-ui)
+**Body Font:** Nunito
+**Label/Mono Font:** the system monospace stack (ui-monospace, SFMono-Regular, Menlo), for invite codes only
 
-**Character:** A plain, governmental print sans for everything the form says, against a loose graphite hand for everything a person wrote. Numerals are tabular in print; the hand keeps its natural figures.
+**Character:** One rounded humanist sans does every job. Weight carries the hierarchy: 500 for reading, 600 for supporting lines, 800 for labels and buttons, 900 for names, headings and every score. Large sizes tighten slightly (−0.01em to −0.035em); nothing is tracked open, nothing is uppercase.
 
 ### Hierarchy
-- **Display** (800, clamp 36–60px, 1.02, -0.03em): the landing headline only, capped at 14ch.
-- **Headline** (800, 34px, 1.05, -0.02em): the screen title on the table ("The table"). Auth card titles use 28px at the same weight.
-- **Title** (800, 20px, 1.2): overlay and bottom-sheet titles, empty-state titles.
-- **Lede** (400, 18–19px, 1.5): the Palate lede (18px) and the landing lede (19px), capped at 40ch.
-- **Entry** (800, 16px, 1.2): coffee names on the timeline, member names in lane headers. **Entry large** (17px) for coffee names in the list, the roaster line on a coffee page, section heads and the rail wordmark.
-- **Body** (400, 16px, 1.5): sentences and inputs. Long prose caps at 60–65ch.
-- **Body small** (15px, 1.45): the workhorse secondary size: buttons, hints, meta lines, list sub-lines, tasting notes in print, slips, toasts, popup options.
-- **Label** (600, 14px): field labels, chips, tags, week headings (800 in `table` blue), metadata.
-- **Small** (700, 13px): per-member score captions, fact labels, "×2" counts, dates under scores.
-- **Caption** (600, 12px): tab bar labels and the tiniest meta (score captions in verdict reasons).
-- **Data** (system mono 700, 15px, form blue): invite codes, because a code is data to be read character by character. Nowhere else.
-- **Verdict** (900, 44px, 1, -0.025em): the scan verdict word, in its verdict colour.
-- **Pencil score** (Kalam 400, 20–34px in lists and timeline, 56px in the score input, 64px max): every score numeral, always to one decimal.
-- **Pencil quote** (Kalam 400, 16px, 1.2; 15px under 400px): the short quote beside a score on the timeline, truncated.
+- **Display** (900, clamp(38px, 7vw, 62px), 1.02): the landing headline only, max 14ch.
+- **Score Hero** (900, 56px, 1): the live numeral of "Your score" as you drag.
+- **Verdict** (900, 40px, 1): the Buy / Maybe / Skip word on the scan result.
+- **Headline** (900, 32px, 1.05): the screen title ("Hi, Ida") and stat-tile numerals, and the sign-in card title.
+- **Score** (900, 36px, 1, tabular): the numeral inside a score pill, set in that member's colour (muted ink when it is an earlier score); 24px in the crew-average tile, 22px in per-person rows, 15px in a catalog chip.
+- **Title** (900, 21px, 1.2): sheet titles and empty-state titles.
+- **Section** (900, 19px): week headings on Home and section heads.
+- **Name** (900, 18px / 17px in lists, 1.2): a coffee's name.
+- **Body** (500, 16px, 1.5): running text, buttons at weight 800, inputs at 600.
+- **Body Small** (600, 15px, 1.35–1.5): roaster and origin lines, notes under a pill, slip text. Long prose caps at 60–65ch.
+- **Label** (800, 14–15px): form labels, filter chips, dt in fact grids.
+- **Caption** (800, 13px): pill names, tags, the "×2" repeat count. **Micro** (800, 12px): tab labels and the average's caption.
+- **Data Code** (700, 15px, system mono): invite codes, as a data face. It appears nowhere else.
 
 ### Named Rules
-**The Pencil Is For Marks Rule.** Kalam writes scores and the short timeline quotes, plus the red "split" mark. Full tasting notes, labels, buttons, headings and numbers that aren't scores stay in Public Sans. If a paragraph is in the hand, it should be in print.
+**The Tabular Score Rule.** Every score is Nunito 900 with tabular numerals and one decimal ("7.5"), so pills side by side line up digit for digit. An absent score is an en dash or "Not yet", never a zero.
 
-**The Printed Label Rule.** Every label is sentence case Public Sans. No uppercase captions, no letter-spaced small caps, and no monospace except the data face on invite codes.
+**The One Face Rule.** Nunito is the only face in the interface. The system mono stack is allowed for machine strings (invite codes) and nothing else.
 
 ## Layout
 
-Mobile first, single column. The shell is a blue header (wordmark and stacked crew avatars on one line, then the screen title and a one-line sub) followed by a white sheet with 14px top corners that fills the rest of the screen and scrolls under a fixed white tab bar. Content is capped at 760px on phones and tablets; side gutter is 16px throughout.
+Mobile-first single column inside a 760px max width, 16px side gutter (`--gut`). Screens open with a small header (wordmark left, crew avatars stacked in a white capsule right), then a 32px title and a supporting line. Content sits on the ground as a vertical stack of cards with 10–12px gaps; week headings sit 22px above their group. The sheet leaves 128px plus the safe area at the bottom so the floating tab bar never covers content.
 
-The tab bar holds Table, Coffees, Scan, Palate, You. Scan is a 68px red disc raised 26px above the bar, ringed in white. At 960px and up the tab bar disappears: a 240px rail sits on the table at the left (wordmark, nav buttons, a full-width red Scan button), and the header and sheet sit to its right, capped at 880px, with the sheet fully rounded and a 28px right margin.
+The phone tab bar floats 10px from the edges and bottom (max 520px), white, 26px radius, with Home, Coffees, an orange Scan pill, Palate and You. Under 370px the Scan label hides and only the camera icon remains.
 
-Rows run 12px vertical by 16px gutter, divided by hairline rules rather than gaps or cards. The timeline's two-lane row is a three-column grid (`1fr 124px 1fr`, 106px under 400px, 150px from 640px) with the bowl on the centre column. Week headings are ruled across the sheet with a 1.5px form-blue line. Overlays are bottom sheets on phones (16px top corners, 94dvh max) and centred 16px-radius panels from 768px. The landing is a two-area grid (copy over sheet) that becomes copy left and sheet right at 900px, max 1120px.
+At 960px the layout becomes a two-column grid: a 250px sticky left rail on the ground (wordmark, nav items, orange "Scan a bag" button below them) and a main column up to 960px. Toasts and the install banner move to the bottom of the viewport. At 640px the score row on a home card indents to align with the text, past the 84px bag photo. At 1100px home cards become two columns: coffee on the left, score pills on the right.
+
+Overlays: below 768px a sheet rises from the bottom with 26px top corners and a sticky blurred header; from 768px it is a centred floating panel with all corners rounded and 28px side padding. The landing page is a 1120px two-column grid from 900px (copy and points left, a live-looking stack of home cards right, max 500px).
 
 ## Elevation & Depth
 
-Mostly flat paper on a flat table. Depth means a sheet lifting off the table, so shadows are soft, blue-black and only on objects that sit above the table or float over the sheet. Rows, cards and chips on the sheet are flat and separated by rules and borders.
+Depth is one soft, warm, low shadow under white cards on the oat ground (a brown-tinted rgba(60,40,20,…), never neutral black). Cards are lifted at rest; hover deepens the same shadow slightly. Floating chrome (tab bar, install banner, toast, centred sheet) uses longer, softer drops. Nothing has borders for depth; strokes are inset 1.5px lines used only on line buttons, chips and the empty pill.
 
 ### Shadow Vocabulary
-- **Overlay panel** (`box-shadow: 0 30px 80px -20px rgba(10,30,42,.5)`): centred overlays from 768px.
-- **Sheet on table** (`box-shadow: 0 24px 60px -30px rgba(5,20,30,.6)`): the auth card; the landing sample sheet uses `0 30px 60px -30px rgba(5,20,30,.7)`.
-- **Floating banner** (`box-shadow: 0 16px 40px -16px rgba(10,30,42,.45)`): the install banner.
-- **Toast** (`box-shadow: 0 12px 30px -10px rgba(0,0,0,.5)`).
-- **Scan disc** (`box-shadow: 0 0 0 5px #fff, 0 8px 18px -6px rgba(31,74,99,.45)`): the raised centre tab.
-- **Bowl** (`box-shadow: inset 0 0 0 1px #e3e9ed, 0 0 0 1.5px #c3ced6, 0 2px 4px -1px rgba(31,74,99,.22)`): the porcelain rim.
+- **Lift** (`box-shadow: 0 1px 2px rgba(60,40,20,.05), 0 8px 22px -14px rgba(60,40,20,.22)`): every card, the crew capsule, the active rail item, search field, stat tiles, the selected segment.
+- **Lift Hover** (`box-shadow: 0 1px 2px rgba(60,40,20,.06), 0 14px 30px -16px rgba(60,40,20,.32)`): pressable cards on hover.
+- **Float** (`box-shadow: 0 2px 6px rgba(60,40,20,.06), 0 18px 40px -18px rgba(60,40,20,.4)`): the phone tab bar; the install banner uses a near-identical drop.
+- **Panel** (`box-shadow: 0 30px 80px -24px rgba(43,37,32,.5)`): the centred overlay panel from 768px.
+- **Toast** (`box-shadow: 0 12px 30px -10px rgba(0,0,0,.45)`): the dark toast.
+- **Thumb** (`box-shadow: 0 2px 8px -2px rgba(60,40,20,.45)`): the score-slider thumb.
+- **Cutout Ring** (`box-shadow: 0 0 0 3px #fff`): separates overlapping marks (stacked avatars at 2px, the top-cup badge, palate dots) from what sits under them.
 
 ### Named Rules
-**The Paper Lifts Rule.** Only things that leave the table cast shadows: overlays, the auth card, the landing sheet, the toast, the install banner, the Scan disc. Anything resting on the sheet is flat.
+**The Warm Lift Rule.** One lift for all resting cards. Do not stack cards on cards or invent intermediate elevations; a surface inside a card is a tinted field (oat tint or a member tint), not another shadow.
 
 ## Shapes
 
-Soft, plain corners. Small radii serve small parts: 2px on tick marks and the slider track, 3px on score bars, 4px on the focus outline, 6px on toast actions and the sign-in back link, 7px on popup options, 8px on skeletons and row-level hit areas, 9px on segmented-control buttons. Then 10px on controls (buttons, inputs, the slip), 12px on cards placed on the sheet, 14px on the main sheet's top corners, 16px on overlays and the auth card, 18px pill chips, 20px on icon buttons and 22px on the crew-avatar button. Circles carry meaning: bowls, avatars, the Scan disc, member dots. Borders are 1.5px on controls and cards, 1px for hairlines. Hand-drawn marks are open SVG strokes (2.6px ring, 1.8px underline) with round caps, never closed perfect shapes, and set slightly off-axis (ring rotated -14°, split mark -5°). The landing's sample sheet sits at 1.2° over a second sheet at -3°.
+Everything is soft and rounded, with radius rising with size: 22px for cards, 26px for sheets and the tab bar, 14px for controls (buttons, inputs, slips), 16px for score pills, 18px for tiles and the bag photo on the scan result, 12px for tags. Capsule elements (chips, icon buttons, the avatar capsule, tracks) are fully round at half their height. A thumbnail's radius is 26% of its size, so a bag photo is a rounded square at any scale. Avatars, the top-cup badge, member dots and palate dots are circles.
 
 ## Components
 
 ### Buttons
-- **Shape:** gently rounded (10px), 46px tall, 0 18px padding, 15px/700 label, 1.5px border, optional 20px icon.
-- **Primary:** form blue with white text; hover deepens to `table-deep`; press nudges down 1px.
-- **Scan / camera:** red pencil with white text, used only for Scan and photo capture; hover `red-pencil-deep`.
-- **Ink:** ink-black with white text, for the one destructive confirm ("Delete for everyone"); hover goes to pure black. Destructive actions are ink, not red.
-- **Line:** white with blue text and a `rule` border that turns form blue on hover. As a toggle ("Want to try"), its on-state fills pale tint with a form-blue border, blue text and a filled icon.
-- **Quiet:** no fill, `ink-2` text, 40px tall; hover adds the pale tint.
-- **Icon button:** 40px tinted circle, 20px icon.
-- **Disabled:** 45% opacity, no press motion.
-- **Focus:** a 2.5px `table-hi` outline, 2px offset, on every interactive element.
+- **Shape:** gently rounded (14px), min height 48px, 0 20px padding, weight 800 16px, icon 20px with an 8px gap.
+- **Primary:** Press Orange with white text; hover Press Orange Deep. Used for the one main action on a screen (Save, Add, Scan a bag, sign in).
+- **Ink:** espresso fill, white text; hover black. Used for confirmed destructive actions ("Delete for everyone") and strong neutral actions.
+- **Line:** white with a 1.5px inset oat rule; hover darkens the stroke to husk grey. Secondary actions.
+- **Quiet:** no fill, roast-grey text, 42px tall; hover an oat-tint wash.
+- **Want toggle (on):** orange tint field with deep-orange text and a filled heart.
+- **Press:** every button scales to 0.97 on press with the spring (0.25s); colour changes take 0.15s.
+- **Disabled:** oat-rule-soft field, husk-grey text, no shadow, no press scale.
+
+### Scan Pill
+The signature action. In the phone tab bar it is a 54px-tall orange capsule (20px radius) with a camera icon and "Scan"; on desktop it is a full-width 18px-radius orange button under the rail. It scales to 0.94 on press.
 
 ### Chips
-- **Style:** white pill (36px tall, 18px radius) with a 1.5px `rule` border, 14px/600 `ink-2`.
-- **State:** selected chips fill form blue with white text; hover darkens the border to form blue. Chips scroll horizontally without a scrollbar.
-
-### Tags
-Flavour tags are tinted pills (14px radius, 4px 11px, 14px/600 `ink-2`), static.
+- **Style:** white capsules, 38px tall, 15px weight 800, roast-grey text, 1.5px soft inset stroke; filter rows scroll horizontally with no scrollbar.
+- **State:** selected chips turn espresso with white text and lose the stroke. Flavour tags in the form use the same chip.
 
 ### Cards / Containers
-- **Corner Style:** 12px.
-- **Background:** card white on the sheet.
-- **Shadow Strategy:** none; see Elevation.
-- **Border:** 1.5px `rule`; the tasting form uses a 1.5px form-blue border to read as the active form.
-- **Internal Padding:** 16px (tally, tasting form), 14px 16px (verdict cards), 12px (tasting entries).
+- **Corner Style:** 22px (20px for catalog rows, 26px for the sign-in card).
+- **Background:** Card White on the oat ground.
+- **Shadow Strategy:** Lift at rest, Lift Hover on pressable cards; see Elevation & Depth.
+- **Internal Padding:** 14px on phones, 16px from 640px.
+- **Press:** pressable cards scale to 0.985 with the spring.
 
 ### Inputs / Fields
-- **Style:** white, 48px tall, 10px radius, 1.5px `rule` border, 16px text, `ink-3` placeholder, label above in 14px/600 `ink-2`.
-- **Focus:** border turns `table-hi` with a 3px `rgba(42,92,121,.15)` halo. The caret is form blue.
-- **Error:** shown as an amber slip below or above the form, never as a red border.
-- **Segmented control:** a tinted 12px track with white selected segments and a faint shadow.
+- **Style:** oat-tint field, no visible stroke, 14px radius, 50px min height, 16px weight 600 text, husk-grey placeholder at 500.
+- **Focus:** the field turns white with a 2px espresso inner ring. Labels sit above at 15px weight 800.
+- **Error:** shown below the form in the amber slip, never by recolouring the field.
+- **Score slider:** a 10px oat track with a 32px orange thumb in a 4px white ring. It starts unset (white thumb, "–.–" numeral) so no score is anchored by a default.
 
 ### Navigation
-- **Mobile:** fixed white tab bar with a top rule; 24px icon over a 12px/600 label; inactive `ink-3`, active form blue; centre Scan disc in red.
-- **Desktop rail:** on the table; 15px/600 `on-table-soft` buttons, hover fills `table-hi`, the current page is a sheet-white pill with blue text.
+Phone: the floating white tab bar; items are icon over a 12px weight-800 label in husk grey, the current one in ink on an oat-tint 18px pill. Desktop: the rail on the ground, 16px weight-800 items in roast grey; hover is an oat-deep wash, current is a white pill with Lift.
 
-### Icons
-One authored set on a 24px grid, 1.8px round-capped strokes, `currentColor`. The table icon is a spine with two bowls; Coffees is three bowls with lines; Palate is two overlapping circles.
+### Score Pill (signature)
+A member's score as a 16px-radius tile tinted 11% toward their colour: a caption row (member dot plus first name, 70% toward ink) over a 36px weight-900 numeral in the member's own colour, with "×2" when they scored it more than once. Pills always sit side by side in a grid, "You" first; an earlier score is muted onto oat tint with its date; a missing score is an empty pill with a 1.5px oat stroke and "Not yet". A freshly saved score pops in.
 
-### Cupping Bowl (signature)
-A white porcelain circle with a hairline rim and a roast-tinted coffee surface inset 13%, or the bag photo inset 3px. Sizes run from 20px in lists to 84px in empty states. The empty-state bowl is filled with pale tint and `rule-2`, an empty cup; there are no hardcoded bowl colours outside the roast table.
+### Tags
+24px capsules (12px radius), 13px weight 800, optional 14px icon: Split (amber), Top cup (orange tint, star), Agree (green), Want (oat tint).
 
-### Pencil Marks (signature)
-- **Score:** a Kalam numeral in graphite, one decimal, muted to `ink-3` when it isn't yours or isn't set.
-- **Tick scale:** a 6–10 form-blue baseline with five small ticks and a slanted graphite tick at the score.
-- **Score bar:** a 6px rounded bar in the member's colour, its length set by the score.
-- **Ring:** an open red loop drawn around the top cup's bowl, and around the verdict word (where it draws itself in).
-- **Split:** the word "split" in red Kalam at 19px with a hand-drawn underline, set at -5°.
-- **Score input:** a ruled form-blue slider with a white thumb ringed in graphite (dashed `rule` until scored) and a 56px pencil numeral that answers as you drag.
+### Meter and Palate Scale
+Every meter and palate scale uses the same fixed 5–10 range. A meter is an 8px oat-rule-soft track filled in the member's colour; a palate row is a 10px track with white ticks and an 18px member-coloured dot ringed in white.
 
-### Timeline (signature)
-Rulings by week ("This week", "Last week", "Two weeks ago"), then by month. Two cuppers: a sticky lane header with each member's avatar and name, a 2px centre spine, and per side a pencil score, a score bar and a quoted note. One or three or more: a left spine with the bowl and a wrapping row of per-member scores.
+### Bag Colour
+Every coffee has a colour of its own (`src/bag.js`). With a bag photo it is sampled from the photo (dominant colour of the centre of the frame, favouring saturated buckets, ignoring glare and deep shadow; cached per photo in localStorage). Without one it is a stable pick per roaster from ten bag-stock colours (kraft, sage, blush, butter, sky, terracotta, forest, plum, charcoal, chalk), so a roaster's coffees always match. Cards and coffee rows mix it 9% into white; drawn-bag tiles and the coffee page's drawn header mix it 26%.
+
+### Thumbnail
+The bag photo, cover-cropped, radius 26% of size (84px on home cards). With no photo, a drawn bag (see Illustration) on a tile tinted 26% toward the bag colour. The crew's top cup gets a 26px orange circle with a white star at the top-right corner, cut out of the card by a 3px white ring.
+
+### Illustration
+Drawn in code (`src/art.jsx`), one style: flat fills from the palette, one espresso line (2.4 in a 100-unit box), round joins, no gradients or texture.
+- **Drawn bag:** a stand-up pouch, flat-bottom box bag or tin-tie bag, the shape picked per roaster; body in the bag colour, top band 22% darker, a paper label with the roaster's initials. Used wherever a coffee has no photo, at 84px on cards and 180px as the coffee page header.
+- **Spot illustrations (160 × 120):** pour-over into a cup (empty Home), bag with a heart tag (empty want-to-try), phone over a bag with an orange scan line (Scan start), empty cup on a saucer (404 and generic empty states). Orange appears in them only as the heart and the scan line.
 
 ### Verdict
-A 44px/900 word in its verdict colour (Skip struck through), ringed in red pencil, followed by a 16px/600 line and a list of reasons with green check and ochre alert icons.
+The scan result: a white card with the verdict word as a 40px weight-900 capsule (24px radius): Buy in green on green tint, Maybe in amber on amber tint, Skip in roast grey on oat tint with a 3px strike-through. Reasons follow as oat-tint rows with an icon and a right-aligned score.
 
-### Slip, Toast, Sheet
-- **Slip:** amber fill, 1.5px amber border, dark ochre text, alert icon, 10px radius.
-- **Toast:** ink-black pill near the bottom with a pale-blue (`toast-action`) action, slides up.
-- **Sheet:** bottom sheet with a sticky, blurred sheet-white header holding the title and close.
+### Error Slip
+Cream field, 1.5px amber inner line, dark amber 15px weight 600 text, a 20px alert icon at top-left, 14px radius, role="alert".
 
-### Motion
-One ease, `cubic-bezier(.16,1,.3,1)`. Overlay fade 0.25s, panel rise 0.35s from 24px, toast rise 0.4s, pencil-in 0.9s (a left-to-right clip reveal from -2°), ring draw 1s after 0.25s. The spinner is a 2px `rule` circle with a form-blue top, turning linearly every 0.7s. All of it is switched off under `prefers-reduced-motion`.
+### Toast
+An espresso capsule (18px radius) centred above the tab bar, 15px weight 700 white text, with an optional peach action word.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put every piece of content on a white sheet (`sheet` or `card`) over the form-blue table.
-- **Do** write scores in the pencil hand, to one decimal, in graphite.
-- **Do** keep red for the top-cup ring, the split mark, the verdict ring and Scan.
-- **Do** show errors as the amber slip.
-- **Do** pass every member colour through `inkSafe()` before it touches paper.
-- **Do** draw a coffee as its roast-tinted bowl, or its bag photo inside the bowl.
-- **Do** divide rows with hairline rules (`rule-2`) and head sections with a 1.5px form-blue line.
-- **Do** give every interactive element the 2.5px `table-hi` focus outline and a reduced-motion fallback.
+- **Do** lead every coffee with its bag photo (84px rounded square on a home card, a 220px hero on the coffee page).
+- **Do** put each member's score in their own tinted pill (`color-mix(in srgb, <member> 11%, #fff)`), side by side, after passing the colour through the legibility helper.
+- **Do** keep orange (#d1411a / #b5370f / #fde9e1) for things you can press and the top-cup marks; use #b5370f whenever orange is text.
+- **Do** use the 5–10 scale for every meter and palate dot, so a bar means the same thing on every screen.
+- **Do** use the spring (`cubic-bezier(.34,1.4,.5,1)`) only for press feedback (scale on :active); entries (sheets, toasts, panels) use the long ease-out (`cubic-bezier(.16,1,.3,1)`).
+- **Do** reserve the pop (scale .7 to 1.06 to 1, 0.5s, ease-out) for a just-saved score and the verdict word.
+- **Do** say errors in the amber slip.
+- **Do** honour reduced motion: entries, pops and skeleton shimmer stop, press transitions are removed.
 
 ### Don't:
-- **Don't** use red for errors, warnings, destructive actions, toggled states, badges, counts or decoration.
-- **Don't** set labels, headings or full tasting notes in Kalam.
-- **Don't** use uppercase captions, letter-spaced labels or monospace type.
-- **Don't** turn the timeline back into a list of cards, or stack shadowed cards on the sheet.
-- **Don't** use a raw member colour that fails 4.6:1 on white.
-- **Don't** bring back the retired dark ledger look (ink-black ground, manila, stamp red, condensed display type).
+- **Don't** use orange for headings, decoration, errors or a destructive action; destructive confirms use the ink button.
+- **Don't** use a member colour for chrome or for someone else's marks.
+- **Don't** add a second typeface, uppercase tracked captions, or small labels above headings; Nunito weight does the hierarchy.
+- **Don't** put a shadowed card inside a card; inner surfaces are tinted fields.
+- **Don't** apply the spring to entrances or layout movement.
+- **Don't** show an absent score as 0; show "–" or "Not yet".
+- **Don't** use the monospace stack for anything but machine codes.

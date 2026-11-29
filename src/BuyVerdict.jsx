@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
-import { Sheet, Spinner, Slip, Icon, Ring, Bowl, Score } from "./components.jsx";
+import { Sheet, Spinner, Slip, Icon, Thumb, Score, ScorePill } from "./components.jsx";
 import { compressImage, verdictFromImage, verdictFromUrl, fetchExternalImage } from "./lib.js";
 import { palateSummary, getMyHousehold, createCoffee, listCoffees, listAllTastings, setWant, coffeeImageUrl } from "./data.js";
 import { useAuth } from "./auth.jsx";
 import { useNav } from "./nav.jsx";
-import { avg, firstName, memberColor } from "./marks.js";
+import { avg, firstName } from "./marks.js";
+import { ScanArt } from "./art.jsx";
 
 const VERDICT = {
   buy: { word: "Buy it", color: "var(--buy)", line: "Right up the crew's street." },
@@ -46,7 +47,7 @@ function History({ h, people, onOpen }) {
       <div className="bv-card">
         <h3>The crew has had this one</h3>
         <button type="button" className="bv-coffee" onClick={() => onOpen(h.coffee)}>
-          <Bowl coffee={h.coffee} size={48} photo img={coffeeImageUrl(h.coffee, "100x100")} />
+          <Thumb coffee={h.coffee} size={56} img={coffeeImageUrl(h.coffee, "100x100")} />
           <span style={{ flex: 1, minWidth: 0 }}>
             <span className="tl-name" style={{ display: "block" }}>{h.coffee.name}</span>
             <span className="tl-sub">{h.coffee.roaster}</span>
@@ -57,7 +58,7 @@ function History({ h, people, onOpen }) {
           <div className="bv-who">
             {Object.entries(by).map(([uid, arr]) => {
               const p = people.find((x) => x.id === uid);
-              return <span key={uid}><span className="mdot" style={{ background: memberColor(p) }} />{p ? firstName(p) : "Someone"} <Score value={avg(arr)} size={22} /></span>;
+              return <ScorePill key={uid} person={p} name={p ? firstName(p) : "Someone"} value={avg(arr)} count={arr.length} size={22} />;
             })}
           </div>
         )}
@@ -74,14 +75,14 @@ function History({ h, people, onOpen }) {
             <ul className="bv-list">
               {h.rated.slice(0, 3).map((x) => (
                 <li key={x.coffee.id}><button type="button" className="bv-coffee" onClick={() => onOpen(x.coffee)}>
-                  <Bowl coffee={x.coffee} size={36} photo img={coffeeImageUrl(x.coffee, "100x100")} />
+                  <Thumb coffee={x.coffee} size={44} img={coffeeImageUrl(x.coffee, "100x100")} />
                   <span style={{ flex: 1, minWidth: 0 }} className="tl-name">{x.coffee.name}</span>
                   <Score value={x.avg} size={26} />
                 </button></li>
               ))}
             </ul>
           </>
-        ) : <p className="bv-p">{h.total} of their coffees are on the table, none scored yet.</p>}
+        ) : <p className="bv-p">{h.total} of their coffees are in your list, none scored yet.</p>}
       </div>
     );
   }
@@ -160,7 +161,7 @@ export default function BuyVerdict({ file, startWithLink, onClose, onRetake }) {
       if (want) await setWant(coffee.id, true);
       bumpData();
       onClose();
-      toast(want ? "Circled: want to try" : "Added to the table");
+      toast(want ? "Saved to want to try" : "Added to your coffees");
       if (!want) openCoffee(coffee);
     } catch (err) {
       setErrMsg(err?.message ? `Couldn't save it: ${err.message}` : "Couldn't save it. Try again.");
@@ -178,6 +179,7 @@ export default function BuyVerdict({ file, startWithLink, onClose, onRetake }) {
 
       {mode === "photo" && !preview && !busy && (
         <div className="bv-start">
+          <div style={{ margin: "4px 0 10px" }}><ScanArt size={150} /></div>
           <button type="button" className="btn btn-red btn-block" style={{ minHeight: 56 }} onClick={() => fileRef.current?.click()}><Icon name="camera" />Take a photo of the bag</button>
           <p className="hint" style={{ textAlign: "center" }}>Get the front label in frame: roaster, name and origin.</p>
           <button type="button" className="btn btn-quiet btn-block" onClick={() => setMode("link")}><Icon name="link" />Paste a shop link instead</button>
@@ -217,11 +219,7 @@ export default function BuyVerdict({ file, startWithLink, onClose, onRetake }) {
 
           {v && (
             <div className="bv-verdict">
-              <div className="bv-word" style={{ color: v.color }}>
-                <span style={{ position: "relative", display: "inline-block", padding: "4px 16px", textDecoration: result.verdict === "skip" ? "line-through" : "none", textDecorationThickness: 3 }}>
-                  {v.word}<Ring inset={-8} draw rotate={-6} />
-                </span>
-              </div>
+              <div className={`bv-word pop ${result.verdict}`}>{v.word}</div>
               <p className="bv-line">{v.line}{result.confidence ? ` Confidence: ${result.confidence}.` : ""}</p>
               {result.reasoning && <p className="bv-p" style={{ marginTop: 10 }}>{result.reasoning}</p>}
               {(result.matches?.length > 0 || result.mismatches?.length > 0) && (

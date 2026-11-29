@@ -14,7 +14,7 @@ const isIOS = () => {
   return /iPad|iPhone|iPod/.test(ua) || (ua.includes("Macintosh") && "ontouchend" in document);
 };
 
-const CupMark = () => <span className="bowl" aria-hidden="true" style={{ width: 34, height: 34, display: "inline-block" }} />;
+const CupMark = () => <span aria-hidden="true" style={{ width: 40, height: 40, borderRadius: 13, display: "inline-grid", placeItems: "center", background: "var(--act)", color: "#fff" }}><Icon name="cup" size={22} /></span>;
 
 export default function InstallPrompt() {
   const [evt, setEvt] = useState(null);

@@ -1,4 +1,4 @@
-// Pure helpers for the Cupping Table world: member colours, bowl tints,
+// Pure helpers: member colours, roast tints for coffee thumbnails,
 // dates, averages, and how tastings group onto the timeline.
 
 // ── Colour ────────────────────────────────────────────────────────────────
@@ -16,7 +16,7 @@ const contrastOnWhite = (rgb) => 1.05 / (lum(rgb) + 0.05);
 const toHex = (rgb) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 
 // Darken a colour until it reads as text on the white sheet (≥4.6:1).
-export function inkSafe(hex, fallback = "#1f4a63") {
+export function inkSafe(hex, fallback = "#2b2520") {
   let rgb = hexToRgb(hex);
   if (!rgb) return fallback;
   for (let i = 0; i < 40 && contrastOnWhite(rgb) < 4.6; i++) rgb = rgb.map((v) => v * 0.92);
@@ -42,7 +42,7 @@ export function firstName(user) {
   return (user?.name || "Someone").trim().split(/\s+/)[0];
 }
 
-// Bowl tint from the coffee's roast: what you'd see looking into the cup.
+// Thumbnail tint from the coffee's roast, used when there is no bag photo.
 const BOWLS = {
   "Light": ["#a9784a", "#7d4e29"],
   "Light-Medium": ["#93633a", "#683f20"],

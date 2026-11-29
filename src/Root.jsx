@@ -5,6 +5,7 @@ import AppShell from "./AppShell.jsx";
 import LandingPage from "./LandingPage.jsx";
 import NotFound from "./NotFound.jsx";
 import { navigate, isStandalone } from "./router.js";
+import { Icon } from "./components.jsx";
 
 function usePathname() {
   const [path, setPath] = useState(window.location.pathname);
@@ -22,8 +23,8 @@ function Gate() {
 
   if (!ready) {
     return (
-      <div className="ct" role="status" aria-label="Loading" style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100dvh", background: "var(--table)" }}>
-        <span className="bowl" aria-hidden="true" style={{ width: 56, height: 56, display: "inline-block", opacity: 0.9 }} />
+      <div className="ct" role="status" aria-label="Loading" style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100dvh", background: "var(--ground)" }}>
+        <span aria-hidden="true" style={{ width: 64, height: 64, borderRadius: 20, display: "inline-grid", placeItems: "center", background: "var(--act)", color: "#fff" }}><Icon name="cup" size={34} /></span>
       </div>
     );
   }

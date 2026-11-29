@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Sheet, SectionHead, Spinner, Combobox, MultiCombobox, FlavorPicker, Icon, Slip } from "./components.jsx";
+import { Sheet, SectionHead, Spinner, Combobox, MultiCombobox, FlavorPicker, Icon, Slip, Thumb } from "./components.jsx";
 import { PROCESSES, ROAST_LEVELS, VARIETALS, FLAVOR_TAGS, COFFEE_COUNTRIES, compressImage, extractBeanFromImage, extractBeanFromUrl, fetchExternalImage, scrapePageImage } from "./lib.js";
 import { createCoffee, updateCoffee, deleteCoffee, searchCoffeesByName, coffeeImageUrl } from "./data.js";
 import { useAuth } from "./auth.jsx";
@@ -252,7 +252,7 @@ export default function CoffeeForm({ coffee, onClose, onSaved, onOpenExisting })
             <Field id="f-name" label="Name" value={form.name} onChange={(v) => set("name", v)} placeholder="e.g. Kieni AA" full />
             {!editing && dupes.length > 0 && (
               <div style={{ gridColumn: "1/-1", marginTop: -6, marginBottom: 14, padding: "10px 12px", borderRadius: 10, background: "var(--tint)" }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink-2)", marginBottom: 4 }}>Already on the table?</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ink-2)", marginBottom: 4 }}>Already in your coffees?</div>
                 {dupes.map((d) => (
                   <button key={d.id} type="button" onClick={() => onOpenExisting?.(d)} className="linkbtn" style={{ display: "block", padding: "4px 0", fontSize: 15 }}>
                     {d.name}{d.roaster ? `, ${d.roaster}` : ""}
@@ -266,8 +266,8 @@ export default function CoffeeForm({ coffee, onClose, onSaved, onOpenExisting })
             <span className="label">Photo</span>
             <input ref={uploadRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => { handleImageFile(e.target.files[0], { scan: false }); e.target.value = ""; }} />
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              {preview ? <img src={preview} alt="" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 10, border: "1.5px solid var(--rule)" }} />
-                : <span className="bowl" aria-hidden="true" style={{ width: 56, height: 56, display: "inline-block" }} />}
+              {preview ? <img src={preview} alt="" style={{ width: 64, height: 64, objectFit: "cover", borderRadius: 18 }} />
+                : <Thumb coffee={{ roast_level: form.roastLevel }} size={64} />}
               <button type="button" onClick={() => uploadRef.current?.click()} className="btn btn-line"><Icon name="image" />{preview ? "Change photo" : "Add a photo"}</button>
               {preview && <button type="button" onClick={removeImage} className="btn btn-quiet">Remove</button>}
             </div>
@@ -325,7 +325,7 @@ export default function CoffeeForm({ coffee, onClose, onSaved, onOpenExisting })
 
       <div className="form-foot">
         {canDelete && !confirmDel && (
-          <button type="button" onClick={remove} disabled={deleting} className="btn btn-quiet" style={{ marginRight: "auto", color: "var(--red-deep)" }}>
+          <button type="button" onClick={remove} disabled={deleting} className="btn btn-quiet" style={{ marginRight: "auto", color: "var(--act-ink)" }}>
             <Icon name="trash" />{deleting ? "Deleting…" : "Delete coffee"}
           </button>
         )}

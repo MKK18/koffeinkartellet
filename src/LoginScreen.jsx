@@ -50,7 +50,7 @@ export default function LoginScreen() {
 
         <div className="auth-card">
           <h1>{mode === "signin" ? "Welcome back" : "Join with your invite"}</h1>
-          <p className="auth-lede">{mode === "signin" ? "Sign in to see what the crew has been cupping." : "Someone in the crew sent you a code. Use it to make your account."}</p>
+          <p className="auth-lede">{mode === "signin" ? "Sign in to see what the crew has been drinking." : "Someone in the crew sent you a code. Use it to make your account."}</p>
 
           <form onSubmit={submit} noValidate>
             {mode === "signup" && (
@@ -77,12 +77,12 @@ export default function LoginScreen() {
                   <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="What the crew calls you" autoComplete="nickname" />
                 </label>
                 <fieldset className="field" style={{ border: 0, padding: 0, margin: "0 0 18px" }}>
-                  <legend className="label">Your colour on the table</legend>
+                  <legend className="label">Your colour</legend>
                   <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                     {CREW_COLORS.map((c) => (
                       <button type="button" key={c} onClick={() => setColor(c)} aria-label={`Colour ${c}`} aria-pressed={color === c}
                         style={{ width: 40, height: 40, borderRadius: "50%", background: c, cursor: "pointer", border: 0,
-                          boxShadow: color === c ? "0 0 0 3px #fff, 0 0 0 5.5px var(--pencil)" : "none" }} />
+                          boxShadow: color === c ? "0 0 0 3px #fff, 0 0 0 5.5px var(--ink)" : "none" }} />
                     ))}
                   </div>
                 </fieldset>

@@ -1,13 +1,13 @@
 import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "./auth.jsx";
 import { useNav } from "./nav.jsx";
-import { Bowl, Score, PencilMark, Empty, Icon, SectionHead, Slip } from "./components.jsx";
+import { Thumb, Score, Tag, Empty, Icon, SectionHead, Slip } from "./components.jsx";
 import { listTastingsExpanded, getUser, coffeeImageUrl } from "./data.js";
 import { avg, memberColor, firstName, fmtDate, tastingDate, spread } from "./marks.js";
 
 const LO = 5, HI = 10; // the palate scale: below 5 is pinned to the left edge
 
-// One attribute on the cupping scale, each person a dot where their average sits.
+// One attribute on the 5–10 scale, each person a dot where their average sits.
 function ScaleRow({ label, marks, n }) {
   return (
     <li className="pl-row">
@@ -75,7 +75,7 @@ function CoffeeLine({ coffee, right, onOpen }) {
   return (
     <li>
       <button type="button" className="pl-coffee" onClick={() => onOpen(coffee)}>
-        <Bowl coffee={coffee} size={40} photo img={coffeeImageUrl(coffee, "100x100")} />
+        <Thumb coffee={coffee} size={48} img={coffeeImageUrl(coffee, "100x100")} />
         <span style={{ flex: 1, minWidth: 0 }}>
           <span className="tl-name" style={{ display: "block" }}>{coffee.name}</span>
           {coffee.roaster && <span className="tl-sub">{coffee.roaster}</span>}
@@ -107,9 +107,9 @@ function Differences({ tastings, people, onOpen }) {
           <CoffeeLine key={r.coffee.id} coffee={r.coffee} onOpen={onOpen} right={
             <span className="pl-pair">
               {people.filter((p) => r.avgs[p.id] != null).map((p) => (
-                <span key={p.id}><span className="mdot" style={{ background: memberColor(p) }} /><Score value={r.avgs[p.id]} size={22} /></span>
+                <span key={p.id} className="cf-m" style={{ "--m": memberColor(p) }}>{firstName(p)} <Score value={r.avgs[p.id]} size={15} /></span>
               ))}
-              {r.d >= 1.5 ? <PencilMark style={{ fontSize: 16 }}>split</PencilMark> : r.d < 0.75 ? <span className="pl-agree">agree</span> : null}
+              {r.d >= 1.5 ? <Tag>Split</Tag> : r.d < 0.75 ? <Tag tone="agree">Agree</Tag> : null}
             </span>
           } />
         ))}
@@ -119,7 +119,7 @@ function Differences({ tastings, people, onOpen }) {
 }
 
 function Loading() {
-  return <div aria-busy="true" style={{ padding: "20px var(--gut)" }}>{[0, 1, 2].map((i) => <div key={i} className="sk" style={{ height: 44, marginBottom: 12 }} />)}</div>;
+  return <div aria-busy="true" style={{ padding: "12px var(--gut)" }}>{[0, 1, 2].map((i) => <div key={i} className="sk" style={{ height: 64, marginBottom: 12, borderRadius: 20 }} />)}</div>;
 }
 
 // view: "crew" (Palate tab) | "me" (You tab) | "person" (someone else, in a sheet)
@@ -145,7 +145,7 @@ export default function Profile({ view = "me", userId }) {
   if (view === "crew") {
     const crewT = all.filter((t) => ids.has(t.user));
     if (!crewT.length) {
-      return <Empty title="No palate yet" body="Score a few coffees and the crew's taste maps itself here: which flavours, processes and origins you rate highest.">
+      return <Empty title="No palate yet" body="Score a few coffees and your taste maps itself here: which flavours, processes and origins you rate highest.">
         <button type="button" className="btn btn-red" onClick={openScan}><Icon name="camera" />Scan a bag</button>
       </Empty>;
     }
@@ -181,21 +181,23 @@ export default function Profile({ view = "me", userId }) {
     <div style={pad}>
       {theirs.length === 0 ? (
         view === "me"
-          ? <Empty title="No scores from you yet" body="Open a coffee and pencil in a score, or scan a bag to check it against the crew.">
+          ? <Empty title="No scores from you yet" body="Open a coffee and score it, or scan a bag to check it against the crew.">
               <button type="button" className="btn btn-red" onClick={openScan}><Icon name="camera" />Scan a bag</button>
             </Empty>
           : <p className="pl-p" style={{ paddingTop: 8 }}>{name} hasn't scored anything yet.</p>
       ) : (
         <>
-          <p className="pl-lede">
-            {name} {view === "me" ? "have" : "has"} scored <b>{coffeesN} {coffeesN === 1 ? "coffee" : "coffees"}</b> over {theirs.length} {theirs.length === 1 ? "tasting" : "tastings"}, averaging <Score value={mean} size={30} />.
-          </p>
+          <dl className="stats" aria-label={`${name} ${view === "me" ? "have" : "has"} scored ${coffeesN} coffees over ${theirs.length} tastings, averaging ${mean?.toFixed(1)}`}>
+            <div><dt>Coffees</dt><dd className="num">{coffeesN}</dd></div>
+            <div><dt>Tastings</dt><dd className="num">{theirs.length}</dd></div>
+            <div><dt>Average</dt><dd className="num">{mean != null ? mean.toFixed(1) : "–"}</dd></div>
+          </dl>
           {both}
           <SectionHead title="Top cups" />
-          <ul className="pl-clist">{best.map((b) => <CoffeeLine key={b.coffee.id} coffee={b.coffee} onOpen={openCoffee} right={<Score value={b.a} size={28} />} />)}</ul>
+          <ul className="pl-clist">{best.map((b) => <CoffeeLine key={b.coffee.id} coffee={b.coffee} onOpen={openCoffee} right={<span className="pl-recent"><Score value={b.a} size={22} /></span>} />)}</ul>
           <SectionHead title="Lately" />
           <ul className="pl-clist">{recent.map((t) => t.expand?.coffee && (
-            <CoffeeLine key={t.id} coffee={t.expand.coffee} onOpen={openCoffee} right={<span className="pl-recent"><Score value={t.score} size={26} /><small>{fmtDate(tastingDate(t))}</small></span>} />
+            <CoffeeLine key={t.id} coffee={t.expand.coffee} onOpen={openCoffee} right={<span className="pl-recent"><Score value={t.score} size={22} /><small>{fmtDate(tastingDate(t))}</small></span>} />
           ))}</ul>
           <Palate tastings={theirs} people={subject} title={view === "me" ? "Your palate" : `${firstName(person)}'s palate`} />
         </>

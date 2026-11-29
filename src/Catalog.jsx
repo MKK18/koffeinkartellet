@@ -1,37 +1,40 @@
 import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "./auth.jsx";
 import { useNav } from "./nav.jsx";
-import { Bowl, Ring, Score, PencilMark, Empty, Icon, Slip } from "./components.jsx";
+import { Thumb, Score, Tag, Empty, Icon, Slip } from "./components.jsx";
 import { listCoffees, listAllTastings, listWants, coffeeImageUrl } from "./data.js";
+import { useBagColor } from "./bag.js";
+import { WantArt } from "./art.jsx";
 import { avg, memberColor, firstName, topCoffeeId } from "./marks.js";
 
 const VIEWS = [
   { id: "all", label: "All" },
   { id: "want", label: "Want to try" },
   { id: "top", label: "Top rated" },
-  { id: "new", label: "Not cupped yet" },
+  { id: "new", label: "Not tried yet" },
 ];
 
 function Row({ coffee, stats, wants, people, top, onOpen }) {
   const meta = [coffee.roaster, coffee.origin, coffee.process].filter(Boolean).join(" · ");
   const wanters = people.filter((p) => wants.has(p.id));
-  const label = `${coffee.name}${meta ? `, ${meta}` : ""}. ${stats ? `Crew average ${stats.avg.toFixed(1)} from ${stats.n} ${stats.n === 1 ? "rating" : "ratings"}` : "Not cupped yet"}${wanters.length ? `. Want to try: ${wanters.map(firstName).join(", ")}` : ""}`;
+  const bag = useBagColor(coffee, coffee.image ? coffeeImageUrl(coffee, "100x100") : "");
+  const label = `${coffee.name}${meta ? `, ${meta}` : ""}. ${stats ? `Crew average ${stats.avg.toFixed(1)} from ${stats.n} ${stats.n === 1 ? "rating" : "ratings"}` : "Not tried yet"}${wanters.length ? `. Want to try: ${wanters.map(firstName).join(", ")}` : ""}`;
   return (
     <li>
-      <button type="button" className="cf-row" onClick={() => onOpen(coffee)} aria-label={label}>
-        <Bowl coffee={coffee} size={52} photo img={coffeeImageUrl(coffee, "100x100")}>{top && <Ring />}</Bowl>
+      <button type="button" className="cf-row" style={{ "--bag": bag }} onClick={() => onOpen(coffee)} aria-label={label}>
+        <Thumb coffee={coffee} size={66} img={coffeeImageUrl(coffee, "300x300")} top={top} />
         <span className="cf-body">
           <span className="cf-name">{coffee.name}</span>
           {meta && <span className="cf-meta">{meta}</span>}
           <span className="cf-marks">
             {stats && people.filter((p) => stats.by[p.id]).map((p) => (
-              <span key={p.id} className="cf-m"><span className="mdot" style={{ background: memberColor(p) }} />{firstName(p)} <Score value={stats.by[p.id]} size={20} /></span>
+              <span key={p.id} className="cf-m" style={{ "--m": memberColor(p) }}>{firstName(p)} <Score value={stats.by[p.id]} size={15} /></span>
             ))}
-            {wanters.length > 0 && <PencilMark style={{ fontSize: 17 }}>{wanters.length === 1 && people.length > 1 ? `${firstName(wanters[0])} wants it` : "want to try"}</PencilMark>}
+            {wanters.length > 0 && <Tag tone="want" icon="want">{wanters.length === 1 && people.length > 1 ? `${firstName(wanters[0])} wants it` : "Want to try"}</Tag>}
           </span>
         </span>
         <span className="cf-avg">
-          {stats ? <><Score value={stats.avg} size={34} /><small>{stats.n} {stats.n === 1 ? "rating" : "ratings"}</small></> : <small style={{ marginTop: 0 }}>Not cupped</small>}
+          {stats ? <><Score value={stats.avg} size={24} /><small>{stats.n} {stats.n === 1 ? "score" : "scores"}</small></> : <small style={{ marginTop: 0, whiteSpace: "normal", textAlign: "center" }}>Not tried</small>}
         </span>
       </button>
     </li>
@@ -84,8 +87,8 @@ export default function Catalog() {
 
   const empty = {
     want: { title: "Nothing circled yet", body: "Scan a bag in a café and save it as want to try, or open a coffee and tap Want to try." },
-    top: { title: "No scores yet", body: "Once the crew pencils in scores, the best cups rise to the top here." },
-    new: { title: "Everything's been cupped", body: "Every coffee on the table has at least one score." },
+    top: { title: "No scores yet", body: "Once the crew scores a few coffees, the best ones rise to the top here." },
+    new: { title: "You've tried them all", body: "Every coffee has at least one score." },
   };
 
   return (
@@ -109,16 +112,16 @@ export default function Catalog() {
       {error && <div style={{ padding: "16px var(--gut) 0" }}><Slip>Couldn't load the coffees. Check your connection and reload.</Slip></div>}
 
       {list === null ? (
-        <div aria-busy="true" style={{ padding: "18px var(--gut)" }}>
-          {[0, 1, 2, 3].map((i) => <div key={i} className="sk" style={{ height: 64, marginBottom: 12 }} />)}
+        <div aria-busy="true" style={{ padding: "10px var(--gut)" }}>
+          {[0, 1, 2, 3].map((i) => <div key={i} className="sk" style={{ height: 90, marginBottom: 10, borderRadius: 20 }} />)}
         </div>
       ) : list.length === 0 ? (
         search ? (
-          <Empty title="No matches" body={`Nothing on the table matches “${search}”.`}>
+          <Empty title="No matches" body={`No coffee matches “${search}”.`}>
             <button type="button" className="btn btn-line" onClick={() => setSearch("")}>Clear search</button>
           </Empty>
         ) : view !== "all" ? (
-          <Empty {...empty[view]}><button type="button" className="btn btn-line" onClick={() => setView("all")}>Show all coffees</button></Empty>
+          <Empty {...empty[view]} art={view === "want" ? <WantArt /> : undefined}><button type="button" className="btn btn-line" onClick={() => setView("all")}>Show all coffees</button></Empty>
         ) : (
           <Empty title="No coffees yet" body="Add the bag you're brewing, or scan one in a café to see if it's worth buying.">
             <button type="button" className="btn btn-primary" onClick={addCoffee}><Icon name="plus" />Add a coffee</button>

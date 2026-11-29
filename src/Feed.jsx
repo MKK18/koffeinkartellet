@@ -2,14 +2,16 @@ import { useState, useEffect, useMemo } from "react";
 import { useMediaQuery } from "./useMediaQuery.js";
 import { useAuth } from "./auth.jsx";
 import { useNav } from "./nav.jsx";
-import { Avatar, Bowl, Ring, PencilMark, Score, Empty, Icon, Slip } from "./components.jsx";
+import { Thumb, Tag, ScorePill, Empty, Icon, Slip } from "./components.jsx";
+import { useBagColor } from "./bag.js";
+import { PourOverArt } from "./art.jsx";
 import { listTastingsExpanded, coffeeImageUrl } from "./data.js";
-import { timelineEntries, topCoffeeId, spread, SPLIT_AT, memberColor, firstName, fmtDate, tastingDate } from "./marks.js";
+import { timelineEntries, topCoffeeId, spread, SPLIT_AT, firstName, fmtDate, tastingDate } from "./marks.js";
 
 const FRESH_MS = 90 * 1000;
 const PAGE = 6; // headings shown before "Show older"
 
-// Who sits at the table: the household, or — before there is one — everyone
+// Whose scores show: the household, or — before there is one — everyone
 // whose scores are visible, me first.
 function usePeople(crew, tastings, me) {
   return useMemo(() => {
@@ -23,10 +25,10 @@ function usePeople(crew, tastings, me) {
 
 function SkeletonRows() {
   return (
-    <div aria-busy="true" aria-label="Loading the table" style={{ padding: "18px var(--gut)" }}>
+    <div aria-busy="true" aria-label="Loading" style={{ padding: "18px var(--gut)" }}>
       {[0, 1, 2].map((i) => (
         <div key={i} style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 22 }}>
-          <div className="sk" style={{ width: 54, height: 54, borderRadius: "50%" }} />
+          <div className="sk" style={{ width: 84, height: 84, borderRadius: 22 }} />
           <div style={{ flex: 1 }}>
             <div className="sk" style={{ height: 16, width: "55%", marginBottom: 8 }} />
             <div className="sk" style={{ height: 12, width: "35%" }} />
@@ -49,96 +51,59 @@ export function clip(text, max = 64) {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 12)).replace(/[\s,.;:–-]+$/, "")}…`;
 }
 
-// Two cuppers: me on the left, them on the right, the coffee on the line.
-function Lane({ side, person, entry, fresh, history, clipAt }) {
-  const s = entry.scores[person.id];
-  const note = noteFor(entry, person.id);
-  const color = memberColor(person);
-  if (s == null) {
-    // Not in this span: show their earlier score muted, or nothing if they only scored it later.
-    const mine = history?.[entry.coffee.id]?.[person.id] || [];
-    const before = mine.find((x) => x.date < entry.latest);
-    if (before) {
-      return <div className={`tl2-side ${side}`}><span className="tl-earlier"><Score value={before.score} size={24} muted /><small>{fmtDate(before.date)}</small></span></div>;
-    }
-    if (mine.length) return <div className={`tl2-side ${side}`} />;
-    return <div className={`tl2-side ${side}`}><span className="tl-none">Not yet</span></div>;
-  }
-  const bar = Math.max(10, ((s - 4) / 6) * 100);
-  return (
-    <div className={`tl2-side ${side}`}>
-      <span>
-        <Score value={s} size={34} className={fresh ? "pencil-in" : ""} />
-        {entry.counts[person.id] > 1 && <span className="tl-x">×{entry.counts[person.id]}</span>}
-      </span>
-      <span className="tl2-bar" style={{ width: `min(${bar}%, ${bar * 1.6}px)`, background: color }} />
-      {note && <span className="tl-q">“{clip(note, clipAt)}{"\u2060"}”</span>}
-    </div>
-  );
-}
-
-function Pair({ entry, people, top, onOpen, history }) {
-  const clipAt = useMediaQuery("(min-width: 640px)") ? 120 : 40;
-  const [a, b] = people;
-  const c = entry.coffee;
-  const sa = entry.scores[a.id], sb = entry.scores[b.id];
-  const split = sa != null && sb != null && Math.abs(sa - sb) >= SPLIT_AT;
-  const fresh = Date.now() - entry.latest.getTime() < FRESH_MS;
-  const label = `${c.name}${c.roaster ? ` by ${c.roaster}` : ""}. ${firstName(a)} ${sa != null ? sa.toFixed(1) : "not scored"}, ${firstName(b)} ${sb != null ? sb.toFixed(1) : "not scored"}${split ? ". You split on this one" : ""}${top ? ". Top cup" : ""}`;
-  return (
-    <button type="button" className="tl2-row" onClick={() => onOpen(c)} aria-label={label}>
-      <Lane side="l" person={a} entry={entry} fresh={fresh} history={history} clipAt={clipAt} />
-      <div className="tl2-mid">
-        <Bowl coffee={c} size={54} photo img={coffeeImageUrl(c, "100x100")}>{top && <Ring />}</Bowl>
-        {split && <span className="tl2-split"><PencilMark>split</PencilMark></span>}
-        <span className="tl-name">{c.name}</span>
-        {c.roaster && <span className="tl-sub">{c.roaster}</span>}
-      </div>
-      <Lane side="r" person={b} entry={entry} fresh={fresh} history={history} clipAt={clipAt} />
-    </button>
-  );
-}
-
-// One cupper, or three and more: a spine down the left, scores in a row.
-function Line({ entry, people, top, onOpen }) {
+// One coffee in a span: the bag photo leads, then the crew's scores as pills,
+// each with that person's note under it. Someone who scored it earlier shows
+// their earlier score muted; someone who hasn't, an empty pill.
+function Card({ entry, people, me, top, onOpen, history, clipAt }) {
   const c = entry.coffee;
   const scored = people.filter((p) => entry.scores[p.id] != null);
   const values = scored.map((p) => entry.scores[p.id]);
-  const split = spread(values) >= SPLIT_AT;
+  const split = values.length > 1 && spread(values) >= SPLIT_AT;
   const fresh = Date.now() - entry.latest.getTime() < FRESH_MS;
-  const note = entry.notes[0];
-  const noteBy = note && people.find((p) => p.id === note.user);
-  const label = `${c.name}${c.roaster ? ` by ${c.roaster}` : ""}. ${scored.map((p) => `${firstName(p)} ${entry.scores[p.id].toFixed(1)}`).join(", ")}${split ? ". The crew split on this one" : ""}${top ? ". Top cup" : ""}`;
+  const many = people.length > 2;
+  // Big crews show who scored it; pairs always show both sides.
+  const shown = many ? scored : people;
   const meta = [c.roaster, c.origin].filter(Boolean).join(" · ");
+  const bag = useBagColor(c, c.image ? coffeeImageUrl(c, "100x100") : "");
+  const label = `${c.name}${c.roaster ? ` by ${c.roaster}` : ""}. ${scored.map((p) => `${firstName(p)} ${entry.scores[p.id].toFixed(1)}`).join(", ") || "No scores in this span"}${split ? ". You split on this one" : ""}${top ? ". Top cup" : ""}`;
   return (
-    <button type="button" className="tl1-row" onClick={() => onOpen(c)} aria-label={label}>
-      <Bowl coffee={c} size={56} photo img={coffeeImageUrl(c, "100x100")}>{top && <Ring />}</Bowl>
-      <div className="tl1-body">
-        <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-          <span className="tl-name">{c.name}</span>
-          {split && <PencilMark>split</PencilMark>}
-        </div>
-        {meta && <div className="tl-sub">{meta}</div>}
-        <div className="tl1-scores">
-          {scored.map((p) => (
-            <span key={p.id} className="tl1-s">
-              <small><span className="mdot" style={{ background: memberColor(p) }} />{firstName(p)}</small>
-              <span><Score value={entry.scores[p.id]} size={28} className={fresh ? "pencil-in" : ""} />{entry.counts[p.id] > 1 && <span className="tl-x">×{entry.counts[p.id]}</span>}</span>
+    <button type="button" className="tc" style={{ "--bag": bag }} onClick={() => onOpen(c)} aria-label={label}>
+      <span className="tc-top">
+        <Thumb coffee={c} size={84} img={coffeeImageUrl(c, "300x300")} />
+        <span className="tc-body">
+          <span className="tc-title"><span className="tl-name">{c.name}</span>{split && <Tag>Split</Tag>}{top && <Tag tone="top">Top cup</Tag>}</span>
+          {meta && <span className="tl-sub" style={{ display: "block" }}>{meta}</span>}
+        </span>
+      </span>
+      <span className={`tc-scores${many ? " many" : ""}`} style={{ "--n": Math.max(1, shown.length) }}>
+        {shown.map((p) => {
+          const s = entry.scores[p.id];
+          const name = p.id === me && people.length > 1 ? "You" : firstName(p);
+          if (s == null) {
+            const mine = history?.[c.id]?.[p.id] || [];
+            const before = mine.find((x) => x.date < entry.latest);
+            return <span key={p.id} className="tc-col"><ScorePill person={p} name={name} value={before ? before.score : null} earlier={before ? fmtDate(before.date) : null} /></span>;
+          }
+          const note = noteFor(entry, p.id);
+          return (
+            <span key={p.id} className="tc-col">
+              <ScorePill person={p} name={name} value={s} count={entry.counts[p.id]} fresh={fresh} />
+              {note && <span className="tc-note">“{clip(note, clipAt)}{"\u2060"}”</span>}
             </span>
-          ))}
-        </div>
-        {note && <div className="tl-q" style={{ maxWidth: "46ch" }}>{noteBy && people.length > 1 ? `${firstName(noteBy)}: ` : ""}“{clip(note.text, 110)}”</div>}
-      </div>
+          );
+        })}
+      </span>
     </button>
   );
 }
 
 export default function Timeline() {
   const { user } = useAuth();
-  const { openCoffee, openProfile, openScan, addCoffee, dataVersion, crew } = useNav();
+  const { openCoffee, openScan, addCoffee, dataVersion, crew } = useNav();
   const [tastings, setTastings] = useState(null);
   const [error, setError] = useState(false);
   const [shown, setShown] = useState(PAGE);
+  const clipAt = useMediaQuery("(min-width: 640px)") ? 140 : 70;
 
   useEffect(() => {
     listTastingsExpanded().then((t) => { setTastings(t); setError(false); }).catch(() => { setTastings([]); setError(true); });
@@ -158,47 +123,33 @@ export default function Timeline() {
   }, [mine]);
 
   if (tastings === null) return <SkeletonRows />;
-  if (error) return <div style={{ padding: "24px var(--gut)" }}><Slip>Couldn't load the table. Check your connection and reload the page.</Slip></div>;
+  if (error) return <div style={{ padding: "24px var(--gut)" }}><Slip>Couldn't load your coffees. Check your connection and reload the page.</Slip></div>;
   if (!groups.length) {
     return (
-      <Empty title="Nothing on the table yet" body={people.length > 1 ? "Scan a bag in a café or add one you're brewing, then pencil in a score. The crew's scores land here, side by side." : "Scan a bag in a café or add one you're brewing, then pencil in a score."}>
+      <Empty art={<PourOverArt />} title="Nothing here yet" body={people.length > 1 ? "Scan a bag in a café or add one you're brewing, then score it. Everyone's scores land here, side by side." : "Scan a bag in a café or add one you're brewing, then score it."}>
         <button type="button" className="btn btn-red" onClick={openScan}><Icon name="camera" />Scan a bag</button>
         <button type="button" className="btn btn-line" onClick={addCoffee}><Icon name="plus" />Add a coffee</button>
       </Empty>
     );
   }
 
-  const two = people.length === 2;
   const visible = groups.slice(0, shown);
 
   return (
-    <div className={`tl ${two ? "tl2" : "tl1"}`}>
-      {two && (
-        <div className="tl2-lanes">
-          {people.map((p) => (
-            <button key={p.id} type="button" className="tl2-who" onClick={() => openProfile(p.id)}>
-              {p === people[1] && firstName(p)}
-              <Avatar user={p} size={26} />
-              {p === people[0] && (p.id === user?.id ? "You" : firstName(p))}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="tl">
       {visible.map((g) => (
         <section key={g.key} aria-label={g.label}>
-          <h2 className="tl-wk"><span>{g.label}</span></h2>
-          {g.entries.map((e) => (two
-            ? <Pair key={e.coffee.id} entry={e} people={people} top={e.coffee.id === top} onOpen={openCoffee} history={history} />
-            : <Line key={e.coffee.id} entry={e} people={people} top={e.coffee.id === top} onOpen={openCoffee} />))}
+          <h2 className="tl-wk">{g.label}</h2>
+          <div className="tl-list">
+            {g.entries.map((e) => <Card key={e.coffee.id} entry={e} people={people} me={user?.id} top={e.coffee.id === top} onOpen={openCoffee} history={history} clipAt={clipAt} />)}
+          </div>
         </section>
       ))}
       {groups.length > shown && (
         <div className="tl-more"><button type="button" className="btn btn-line" onClick={() => setShown((n) => n + PAGE)}>Show older</button></div>
       )}
       {people.length === 1 && (
-        <p style={{ margin: "20px var(--gut) 0", fontSize: 15, color: "var(--ink-2)" }}>
-          It's just you at the table for now. When someone joins your household, their scores sit beside yours.
-        </p>
+        <p className="tl-solo">It's just you for now. When someone joins your household, their scores sit beside yours.</p>
       )}
     </div>
   );
